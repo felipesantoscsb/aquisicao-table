@@ -88,7 +88,8 @@ test('o link da bio leva às perguntas, e a mensagem leva a frase que o agente r
   assert.match(bio, /href="\/comece" class="link-primary"/);
   assert.ok(!/evelynliu\.com\.br\/conversa/.test(bio), 'ainda aponta para o formulário antigo');
   const mensagem = readFileSync(join(root, 'public/js/comece-mensagem.js'), 'utf8');
-  assert.match(mensagem, /Vim pela bio e quero saber mais sobre o acompanhamento da Table Clinic\./);
+  assert.match(mensagem, /bio: 'Vim pela bio'/);
+  assert.match(mensagem, /'e quero saber mais sobre o acompanhamento da Table Clinic\.'/);
   const pagina = readFileSync(join(root, 'public/Funil/comece.html'), 'utf8');
   assert.match(pagina, /wa\.me\/' \+ NUMERO \+ '\?text='/);
 });

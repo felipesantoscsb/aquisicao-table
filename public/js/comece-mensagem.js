@@ -5,8 +5,8 @@
 // textos das opções. Mudou aqui, muda lá: o teste tests/comecePagina.test.js e
 // o tests/paginaBio.test.js do sdr-table usam o MESMO texto de exemplo.
 //
-// A frase da bio vai no topo e não pode mudar: é ela que faz o número do
-// inbound reconhecer a lead e marcar a origem como "bio".
+// A frase de entrada vai no topo e não pode mudar: é ela que faz o número do
+// inbound reconhecer a lead e marcar a origem (bio, site ou blog).
 //
 // O servidor usa este mesmo arquivo (POST /api/comece/lead) para montar a
 // mensagem que vai ao resgate do sdr-table: o texto que a lead vê e o que o
@@ -15,7 +15,12 @@
 // Horário NÃO é pergunta da página (06/12/2026): turno e dias saem da conversa
 // com o agente, quando ela aceitar a pré-consulta.
 (function (raiz) {
-  var NUCLEO = 'Vim pela bio e quero saber mais sobre o acompanhamento da Table Clinic.';
+  // A origem vem do link (/comece?de=site). Só as que o agente já reconhece
+  // (sdr-table, ORIGENS em src/inbound/entry.js): origem nova aqui sem par lá
+  // vira 'direto' em silêncio. Sem ?de, ou com valor desconhecido, é bio.
+  var ORIGENS = { bio: 'Vim pela bio', site: 'Vim pelo site', blog: 'Vim pelo blog' };
+  var NUCLEO = 'e quero saber mais sobre o acompanhamento da Table Clinic.';
+  function origem(de) { return Object.prototype.hasOwnProperty.call(ORIGENS, de) ? de : 'bio'; }
 
   var TENTATIVAS = [
     ['dieta', 'Dieta ou cortar carboidrato'],
@@ -75,7 +80,8 @@
 
   function montarMensagem(st) {
     var nome = limparNome(st.nome);
-    var linhas = [(nome ? 'Oi! Meu nome é ' + nome + '. ' : 'Oi! ') + NUCLEO, ''];
+    var frase = ORIGENS[origem(st.de)] + ' ' + NUCLEO;
+    var linhas = [(nome ? 'Oi! Meu nome é ' + nome + '. ' : 'Oi! ') + frase, ''];
 
     var tent = emOrdem(TENTATIVAS, st.tentativas).map(function (c) { return minusculaInicial(rotulo(TENTATIVAS, c)); });
     if (tent.length) linhas.push('Já tentei: ' + tent.join(', ') + '.');
@@ -86,7 +92,7 @@
   }
 
   var api = {
-    TENTATIVAS: TENTATIVAS, PESOS: PESOS,
+    TENTATIVAS: TENTATIVAS, PESOS: PESOS, ORIGENS: ORIGENS, origem: origem,
     montarMensagem: montarMensagem, completa: completa,
     limparNome: limparNome, limparWhatsapp: limparWhatsapp, whatsappValido: whatsappValido,
   };

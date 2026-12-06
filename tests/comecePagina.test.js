@@ -94,3 +94,22 @@ test('o servidor monta a mensagem do resgate com o mesmo módulo da página', ()
   assert.match(rota, /mensagem: ComeceMensagem\.montarMensagem\(st\)/);
   assert.match(server, /\/webhook\/inbound\/pagina/);
 });
+
+// Desde 06/12/2026 o site e o blog também apontam para /comece, com ?de=.
+// A origem vai na frase, e só vale o que o agente reconhece (bio, site, blog).
+test('a origem do link muda só a frase de entrada', () => {
+  const linha = (de) => M.montarMensagem(estado({ de })).split('\n')[0];
+  assert.equal(linha(undefined), 'Oi! Meu nome é Ana. Vim pela bio e quero saber mais sobre o acompanhamento da Table Clinic.');
+  assert.match(linha('site'), /Vim pelo site e quero saber mais sobre o acompanhamento da Table Clinic\./);
+  assert.match(linha('blog'), /Vim pelo blog e quero saber mais sobre o acompanhamento da Table Clinic\./);
+  assert.equal(linha('anuncio'), linha(undefined), 'origem desconhecida vira bio');
+  assert.equal(M.montarMensagem(estado({ de: 'blog' })).split('\n').slice(1).join('\n'), EXEMPLO.split('\n').slice(1).join('\n'));
+});
+
+test('página e servidor usam a origem do link', () => {
+  assert.match(html, /M\.origem\(new URLSearchParams\(location\.search\)\.get\('de'\)\)/);
+  assert.match(html, /de: st\.de,/);
+  assert.match(server, /de: ComeceMensagem\.origem\(b\.de\)/);
+  const home = readFileSync(join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  assert.match(home, /href="\/comece\?de=site"/);
+});

@@ -2260,6 +2260,7 @@ app.post('/api/comece/lead', async (req, res) => {
     tentativas: (Array.isArray(b.tentativas) ? b.tentativas : []).filter(t => COMECE_TENTATIVAS.has(t)),
     padrao: COMECE_PESOS.has(b.padrao) ? b.padrao : '',
     relato: String(b.relato || '').slice(0, 400),
+    de: ComeceMensagem.origem(b.de),
   };
   if (!ComeceMensagem.completa(st)) return res.status(400).json({ ok: false, error: 'incompleto' });
   const telefone = normalizePhone(ComeceMensagem.limparWhatsapp(st.whatsapp));

@@ -120,12 +120,15 @@ fbq('track', 'PageView');
   <p class="note">Ao enviar, suas respostas e seu WhatsApp vão para a equipe da Evelyn, só para conversar com você sobre a pré-consulta. <a href="/legal">Privacidade e termos</a></p>
 </main>
 
-<script src="/js/comece-mensagem.js?v=2"></script>
+<script src="/js/comece-mensagem.js?v=3"></script>
 <script>
 (function () {
   var M = window.ComeceMensagem;
   var NUMERO = '5511963934151';
-  var st = { tentativas: [], padrao: '', relato: '', nome: '', whatsapp: '' };
+  // Origem pelo link: /comece?de=site (tableclinic.com.br), ?de=blog (artigos).
+  // Sem parâmetro é a bio. Vai na frase da mensagem, que é o que o agente lê.
+  var de = M.origem(new URLSearchParams(location.search).get('de'));
+  var st = { tentativas: [], padrao: '', relato: '', nome: '', whatsapp: '', de: de };
   var OPCOES = { tentativas: M.TENTATIVAS, padrao: M.PESOS };
   var $ = function (id) { return document.getElementById(id); };
   var go = $('go'), prev = $('prev'), relato = $('relato'), nome = $('nome'), whats = $('whats');
@@ -232,7 +235,7 @@ fbq('track', 'PageView');
         method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
         body: JSON.stringify({
           nome: st.nome, whatsapp: st.whatsapp, tentativas: st.tentativas,
-          padrao: st.padrao, relato: st.relato,
+          padrao: st.padrao, relato: st.relato, de: st.de,
         }),
       }).catch(function () {});
     } catch (e) {}
