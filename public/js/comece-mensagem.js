@@ -7,6 +7,13 @@
 //
 // A frase da bio vai no topo e não pode mudar: é ela que faz o número do
 // inbound reconhecer a lead e marcar a origem como "bio".
+//
+// O servidor usa este mesmo arquivo (POST /api/comece/lead) para montar a
+// mensagem que vai ao resgate do sdr-table: o texto que a lead vê e o que o
+// agente recebe no resgate são, por construção, o mesmo.
+//
+// Horário NÃO é pergunta da página (06/12/2026): turno e dias saem da conversa
+// com o agente, quando ela aceitar a pré-consulta.
 (function (raiz) {
   var NUCLEO = 'Vim pela bio e quero saber mais sobre o acompanhamento da Table Clinic.';
 
@@ -29,16 +36,8 @@
     ['saude', 'Preciso cuidar da saúde por causa de um exame ou diagnóstico'],
   ];
 
-  var TURNOS = [['manha', 'Manhã'], ['tarde', 'Tarde'], ['noite', 'Noite']];
-
-  var DIAS = [
-    ['seg', 'Seg', 'segunda'], ['ter', 'Ter', 'terça'], ['qua', 'Qua', 'quarta'],
-    ['qui', 'Qui', 'quinta'], ['sex', 'Sex', 'sexta'], ['sab', 'Sáb', 'sábado'],
-    ['qualquer', 'Qualquer dia', 'qualquer dia'],
-  ];
-
-  function rotulo(lista, codigo, i) {
-    for (var k = 0; k < lista.length; k++) if (lista[k][0] === codigo) return lista[k][i || 1];
+  function rotulo(lista, codigo) {
+    for (var k = 0; k < lista.length; k++) if (lista[k][0] === codigo) return lista[k][1];
     return '';
   }
   function emOrdem(lista, escolhidos) {
@@ -55,9 +54,23 @@
     return t;
   }
 
-  /** Está pronta para enviar? Nome, ao menos uma tentativa, o que pesa, turno e dia. */
+  // WhatsApp com DDI 55, só dígitos. Celular BR: DDD (11-99) + 8 ou 9 dígitos.
+  // Mesma régua do whatsappPlausivel do servidor.
+  function limparWhatsapp(raw) {
+    var d = String(raw || '').replace(/\D/g, '');
+    if (d.length <= 11) d = '55' + d;
+    return d;
+  }
+  function whatsappValido(raw) {
+    var d = limparWhatsapp(raw);
+    if (d.length !== 12 && d.length !== 13) return false;
+    var ddd = Number(d.slice(2, 4));
+    return ddd >= 11 && ddd <= 99;
+  }
+
+  /** Está pronta para enviar? Ao menos uma tentativa, o que pesa, nome e WhatsApp. */
   function completa(st) {
-    return !!(limparNome(st.nome) && st.tentativas.length && st.padrao && st.turnos.length && st.dias.length);
+    return !!(limparNome(st.nome) && st.tentativas.length && st.padrao && whatsappValido(st.whatsapp));
   }
 
   function montarMensagem(st) {
@@ -69,20 +82,13 @@
     if (st.padrao) linhas.push('O que mais pesa: ' + minusculaInicial(rotulo(PESOS, st.padrao)) + '.');
     var relato = limparRelato(st.relato);
     if (relato) linhas.push('Com minhas palavras: ' + relato);
-
-    var turnos = emOrdem(TURNOS, st.turnos).map(function (c) { return minusculaInicial(rotulo(TURNOS, c)); });
-    var dias = st.dias.indexOf('qualquer') >= 0
-      ? ['qualquer dia']
-      : emOrdem(DIAS, st.dias).map(function (c) { return rotulo(DIAS, c, 2); });
-    if (turnos.length || dias.length) {
-      linhas.push('Melhor horário: ' + turnos.join(' ou ') + (dias.length ? ', nos dias: ' + dias.join(', ') : '') + '.');
-    }
     return linhas.join('\n');
   }
 
   var api = {
-    TENTATIVAS: TENTATIVAS, PESOS: PESOS, TURNOS: TURNOS, DIAS: DIAS,
+    TENTATIVAS: TENTATIVAS, PESOS: PESOS,
     montarMensagem: montarMensagem, completa: completa,
+    limparNome: limparNome, limparWhatsapp: limparWhatsapp, whatsappValido: whatsappValido,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.ComeceMensagem = api;

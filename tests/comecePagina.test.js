@@ -20,13 +20,11 @@ const EXEMPLO = [
   'Já tentei: dieta ou cortar carboidrato, nutricionista, terapia ou psiquiatra.',
   'O que mais pesa: como por ansiedade ou estresse.',
   'Com minhas palavras: chego em casa exausta e ataco a geladeira.',
-  'Melhor horário: tarde ou noite, nos dias: segunda, quarta, sexta.',
 ].join('\n');
 
 const estado = (extra = {}) => ({
   nome: 'Ana', tentativas: ['dieta', 'nutri', 'psi'], padrao: 'escape',
-  relato: 'chego em casa exausta e ataco a geladeira', turnos: ['tarde', 'noite'],
-  dias: ['seg', 'qua', 'sex'], ...extra,
+  relato: 'chego em casa exausta e ataco a geladeira', whatsapp: '(11) 98888-7777', ...extra,
 });
 
 test('a página gera exatamente a mensagem que o agente sabe ler', () => {
@@ -34,7 +32,7 @@ test('a página gera exatamente a mensagem que o agente sabe ler', () => {
 });
 
 test('a ordem das respostas segue a das opções, não a do clique', () => {
-  assert.equal(M.montarMensagem(estado({ tentativas: ['psi', 'dieta', 'nutri'], dias: ['sex', 'seg', 'qua'] })), EXEMPLO);
+  assert.equal(M.montarMensagem(estado({ tentativas: ['psi', 'dieta', 'nutri'] })), EXEMPLO);
 });
 
 test('a frase da bio está sempre lá, com nome ou sem', () => {
@@ -50,14 +48,18 @@ test('relato é opcional e não quebra linha', () => {
   assert.match(com, /Com minhas palavras: primeira linha segunda linha\./);
 });
 
-test('"qualquer dia" sai como qualquer dia', () => {
-  assert.match(M.montarMensagem(estado({ dias: ['qualquer'] })), /Melhor horário: tarde ou noite, nos dias: qualquer dia\./);
+test('a mensagem não leva horário nem telefone', () => {
+  const m = M.montarMensagem(estado());
+  assert.doesNotMatch(m, /Melhor horário/);
+  assert.doesNotMatch(m, /98888/);
 });
 
-test('só fica pronta com nome, tentativa, o que pesa, turno e dia', () => {
+test('só fica pronta com tentativa, o que pesa, nome e WhatsApp com DDD', () => {
   assert.equal(M.completa(estado()), true);
-  for (const campo of ['nome', 'padrao']) assert.equal(M.completa(estado({ [campo]: '' })), false, campo);
-  for (const campo of ['tentativas', 'turnos', 'dias']) assert.equal(M.completa(estado({ [campo]: [] })), false, campo);
+  for (const campo of ['nome', 'padrao', 'whatsapp']) assert.equal(M.completa(estado({ [campo]: '' })), false, campo);
+  assert.equal(M.completa(estado({ tentativas: [] })), false, 'tentativas');
+  assert.equal(M.completa(estado({ whatsapp: '98888-7777' })), false, 'sem DDD');
+  assert.equal(M.limparWhatsapp('(11) 98888-7777'), '5511988887777');
   assert.equal(M.completa(estado({ relato: '' })), true, 'relato não é obrigatório');
 });
 
@@ -68,6 +70,9 @@ test('nome é limpo antes de entrar na mensagem', () => {
 test('a página abre o WhatsApp do inbound e carrega o script versionado', () => {
   assert.match(html, /var NUMERO = '5511963934151'/);
   assert.match(html, /src="\/js\/comece-mensagem\.js\?v=\d+"/);
+  assert.doesNotMatch(html, /data-k="turnos"|data-k="dias"/, 'horário saiu da página');
+  assert.match(html, /id="whats" type="tel"/);
+  assert.match(html, /fetch\('\/api\/comece\/lead'[\s\S]{0,80}keepalive: true/);
   assert.match(html, /prefers-reduced-motion: reduce/);
   assert.match(html, /href="\/legal"/);
 });
@@ -75,7 +80,17 @@ test('a página abre o WhatsApp do inbound e carrega o script versionado', () =>
 test('a rota existe e o contador só aceita as quatro etapas', () => {
   assert.match(server, /app\.get\('\/comece'/);
   assert.match(server, /COMECE_ETAPAS = new Set\(\['view', 'inicio', 'completo', 'whatsapp'\]\)/);
-  for (const e of ['comece_view', 'comece_inicio', 'comece_completo', 'comece_whatsapp']) {
+  for (const e of ['comece_view', 'comece_inicio', 'comece_completo', 'comece_whatsapp', 'comece_lead', 'comece_lead_falha']) {
     assert.ok(server.includes(`'${e}'`), `${e} fora do DASH_METRICS`);
   }
+});
+
+test('o servidor monta a mensagem do resgate com o mesmo módulo da página', () => {
+  assert.match(server, /require\('\.\.\/public\/js\/comece-mensagem\.js'\)/);
+  const rota = server.slice(server.indexOf("app.post('/api/comece/lead'"), server.indexOf('// ─── Quiz: início e meio'));
+  assert.match(rota, /isAllowedConversationOrigin\(req\)/, 'origem checada');
+  assert.match(rota, /COMECE_TETO_IP_HORA/, 'teto por IP');
+  assert.match(rota, /whatsappPlausivel\(telefone\)/);
+  assert.match(rota, /mensagem: ComeceMensagem\.montarMensagem\(st\)/);
+  assert.match(server, /\/webhook\/inbound\/pagina/);
 });

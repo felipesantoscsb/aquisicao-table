@@ -2211,6 +2211,80 @@ app.post('/api/comece/evento', express.text({ type: '*/*', limit: '1kb' }), (req
   metricsIncr(`comece_${etapa}`).catch(() => {});
 });
 
+// ─── /comece: respostas + WhatsApp para o resgate ───────────────────────────
+// No clique de "Enviar pelo WhatsApp" a página manda as respostas e o WhatsApp
+// dela. A mensagem é montada AQUI, com o mesmo comece-mensagem.js da página, e
+// vai para o sdr-table (/webhook/inbound/pagina). Lá ela fica pendente: se a
+// mensagem não chegar no número do inbound em ~15 min, o agente chama ela.
+// Sem isso, quem abria o WhatsApp e não apertava enviar sumia sem rastro.
+//
+// Este endpoint faz o agente escrever para um número digitado num site
+// público: origem checada e teto por IP, como o /conversa.
+const ComeceMensagem = require('../public/js/comece-mensagem.js');
+const COMECE_TENTATIVAS = new Set(ComeceMensagem.TENTATIVAS.map(t => t[0]));
+const COMECE_PESOS = new Set(ComeceMensagem.PESOS.map(t => t[0]));
+const COMECE_TETO_IP_HORA = 10;
+
+async function forwardComeceToSDR(payload) {
+  const url = process.env.SDR_PAGINA_WEBHOOK_URL || 'https://table-production-07c5.up.railway.app/webhook/inbound/pagina';
+  const secret = process.env.SDR_WEBHOOK_SECRET;
+  if (!secret) throw new Error('SDR_WEBHOOK_SECRET não configurado');
+  let ultimo;
+  for (const espera of [0, 1500, 4000]) {
+    if (espera) await sleep(espera);
+    try {
+      const r = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-webhook-secret': secret },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (r.ok) return r.json().catch(() => ({}));
+      // 4xx é recusa do SDR (telefone, mensagem): tentar de novo não muda nada.
+      if (r.status >= 400 && r.status < 500) throw Object.assign(new Error(`SDR recusou: ${r.status}`), { definitivo: true });
+      ultimo = new Error(`SDR respondeu ${r.status}`);
+    } catch (err) {
+      if (err.definitivo) throw err;
+      ultimo = err;
+    }
+  }
+  throw ultimo;
+}
+
+app.post('/api/comece/lead', async (req, res) => {
+  if (!isAllowedConversationOrigin(req)) return res.status(403).json({ ok: false });
+  const b = req.body || {};
+  const st = {
+    nome: ComeceMensagem.limparNome(b.nome),
+    whatsapp: String(b.whatsapp || ''),
+    tentativas: (Array.isArray(b.tentativas) ? b.tentativas : []).filter(t => COMECE_TENTATIVAS.has(t)),
+    padrao: COMECE_PESOS.has(b.padrao) ? b.padrao : '',
+    relato: String(b.relato || '').slice(0, 400),
+  };
+  if (!ComeceMensagem.completa(st)) return res.status(400).json({ ok: false, error: 'incompleto' });
+  const telefone = normalizePhone(ComeceMensagem.limparWhatsapp(st.whatsapp));
+  if (!whatsappPlausivel(telefone)) return res.status(400).json({ ok: false, error: 'whatsapp' });
+
+  // Teto por IP: falha aberta se o Redis cair (perder lead é pior).
+  try {
+    const ip = (req.get('x-forwarded-for') || req.ip || '').split(',')[0].trim();
+    const chave = `comece:ip:${ip}`;
+    const redis = await ensureRedisReady(1500);
+    const n = await redis.incr(chave);
+    if (n === 1) await redis.expire(chave, 3600);
+    if (n > COMECE_TETO_IP_HORA) return res.status(429).json({ ok: false });
+  } catch {}
+
+  res.status(202).json({ ok: true });
+  metricsIncr('comece_lead').catch(() => {});
+  try {
+    await forwardComeceToSDR({ telefone, mensagem: ComeceMensagem.montarMensagem(st) });
+  } catch (err) {
+    metricsIncr('comece_lead_falha').catch(() => {});
+    console.error(`[comece] resgate não registrado no SDR: ${err.message}`);
+  }
+});
+
 // ─── Quiz: início e meio ──────────────────────────────────────────────────────
 // Contagem própria (além do pixel): fecha o vão entre "visitou a página" e
 // "completou o cadastro" no funil de saúde, sem depender de atribuição a anúncio.
@@ -4540,7 +4614,7 @@ const DASH_METRICS = [
   // compartilhado com o quiz e não separa os dois funis.
   'conversa_lead',
   // Página de perguntas da bio (/comece), desde 06/12/2026.
-  'comece_view', 'comece_inicio', 'comece_completo', 'comece_whatsapp',
+  'comece_view', 'comece_inicio', 'comece_completo', 'comece_whatsapp', 'comece_lead', 'comece_lead_falha',
   'abandoned_cart', 'waiting_payment',
   'purchases', 'revenue_cents', 'refunds',
   'recovery_sent', 'recovery_converted', 'recovery_revenue_cents',
