@@ -80,10 +80,15 @@ test('o servidor monta histórico vazio sem estourar', () => {
   assert.match(server, /historico:\s+historico \|\| '',/);
 });
 
-test('o link da bio vai direto ao WhatsApp com a frase que o agente reconhece', () => {
+// Desde 06/12/2026 o botão da bio passa pelas três perguntas (/comece) antes do
+// WhatsApp. A frase continua sendo o único carregador de origem (o WhatsApp não
+// passa UTM): agora ela vai no topo da mensagem montada pela página.
+test('o link da bio leva às perguntas, e a mensagem leva a frase que o agente reconhece', () => {
   const bio = readFileSync(join(root, 'public/Funil/links-bio.html'), 'utf8');
-  assert.match(bio, /wa\.me\/5511963934151\?text=/);
-  // A frase é o único carregador de origem: o WhatsApp não passa UTM.
-  assert.match(bio, /Vim%20pela%20bio/);
-  assert.ok(!/evelynliu\.com\.br\/conversa/.test(bio), 'ainda aponta para o formulário');
+  assert.match(bio, /href="\/comece" class="link-primary"/);
+  assert.ok(!/evelynliu\.com\.br\/conversa/.test(bio), 'ainda aponta para o formulário antigo');
+  const mensagem = readFileSync(join(root, 'public/js/comece-mensagem.js'), 'utf8');
+  assert.match(mensagem, /Vim pela bio e quero saber mais sobre o acompanhamento da Table Clinic\./);
+  const pagina = readFileSync(join(root, 'public/Funil/comece.html'), 'utf8');
+  assert.match(pagina, /wa\.me\/' \+ NUMERO \+ '\?text='/);
 });

@@ -554,6 +554,9 @@ app.get('/onboardingd',(req, res) => res.sendFile(path.join(funil, 'plano-acao-d
 app.get('/proximo-passo', (req, res) => res.sendFile(path.join(funil, 'pagina_vendas_rmkt.html')));
 app.get('/rmkt',       (req, res) => res.redirect(301, '/proximo-passo' + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '')));
 app.get('/links',      (req, res) => res.sendFile(path.join(funil, 'links-bio.html')));
+// Botão principal da bio desde 06/12/2026: três perguntas que montam a mensagem
+// do WhatsApp. Nada é enviado para cá além da contagem anônima abaixo.
+app.get('/comece',     (req, res) => res.sendFile(path.join(funil, 'comece.html')));
 app.get('/table',      (req, res) => res.sendFile(path.join(funil, 'site_table.html')));
 app.get('/conversa',   (req, res) => res.sendFile(path.join(funil, 'formulario_captacao_table.html')));
 // Google Ads (Search fundo de funil): versão enxuta do /conversa — sem mapeamento
@@ -2189,6 +2192,23 @@ app.post('/api/capi/dossie-view', async (req, res) => {
       console.log('[Seq] Dossiê reaberto via mensagem de 4h');
     }
   } catch {}
+});
+
+// ─── /comece: funil anônimo da página de perguntas da bio ───────────────────
+// Abriu, começou (primeira resposta), completou (pronta para enviar) e clicou
+// no WhatsApp. Sem dado pessoal: só contador por dia. Existe porque o
+// formulário antigo (/conversa) nunca mediu abandono, e a decisão de trocar a
+// bio para WhatsApp direto em 16/10/2026 foi tomada sem esse número.
+const COMECE_ETAPAS = new Set(['view', 'inicio', 'completo', 'whatsapp']);
+app.post('/api/comece/evento', express.text({ type: '*/*', limit: '1kb' }), (req, res) => {
+  res.status(204).end();
+  let etapa = null;
+  try {
+    const corpo = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    etapa = String(corpo.etapa || '');
+  } catch { return; }
+  if (!COMECE_ETAPAS.has(etapa)) return;
+  metricsIncr(`comece_${etapa}`).catch(() => {});
 });
 
 // ─── Quiz: início e meio ──────────────────────────────────────────────────────
@@ -4519,6 +4539,8 @@ const DASH_METRICS = [
   // Leads do /conversa (pré-consulta). Contador próprio: o evt_Lead é
   // compartilhado com o quiz e não separa os dois funis.
   'conversa_lead',
+  // Página de perguntas da bio (/comece), desde 06/12/2026.
+  'comece_view', 'comece_inicio', 'comece_completo', 'comece_whatsapp',
   'abandoned_cart', 'waiting_payment',
   'purchases', 'revenue_cents', 'refunds',
   'recovery_sent', 'recovery_converted', 'recovery_revenue_cents',

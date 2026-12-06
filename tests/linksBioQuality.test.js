@@ -23,9 +23,12 @@ test('/links tem estrutura semântica, foco e movimento reduzido', () => {
   assert.doesNotMatch(html, /target="_blank"\s+onclick=/);
 });
 
-test('/links preserva o CTA rastreável que abre o WhatsApp', () => {
-  assert.match(html, /wa\.me\/5511963934151\?text=[^"]*Vim%20pela%20bio/);
-  assert.match(html, /class="link-primary"/);
+// Desde 06/12/2026 o CTA principal leva às três perguntas (/comece), que
+// montam a mensagem com a frase da bio. Link direto para o wa.me aqui pularia
+// as perguntas e voltaria ao funil que só tinha metade de comparecimento.
+test('/links leva o CTA principal à página de perguntas', () => {
+  assert.match(html, /<a href="\/comece" class="link-primary">/);
+  assert.doesNotMatch(html, /class="link-primary"[^>]*wa\.me|wa\.me[^"]*"\s+class="link-primary"/);
 });
 
 test('/links exibe prova social compacta, manual e vinculada à fonte central', () => {
