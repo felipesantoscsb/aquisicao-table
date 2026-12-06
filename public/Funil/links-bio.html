@@ -386,15 +386,16 @@ fbq('track', 'PageView');
 
   <p class="tese">"Que o nosso corpo não seja<br><em>fonte de sofrimento.</em>"</p>
 
-  <!-- Vai direto para o WhatsApp, sem formulário no meio (16/10/2026). A frase
-       pré-preenchida NÃO é decorativa: é ela que o agente de entrada usa para
-       reconhecer a lead e marcar a origem como "bio". O WhatsApp não carrega
-       UTM, então mexer no texto aqui quebra a atribuição. Matcher em
-       sdr-table/src/inbound/entry.js. -->
-  <a href="https://wa.me/5511963934151?text=Oi!%20Vim%20pela%20bio%20e%20quero%20saber%20mais%20sobre%20o%20acompanhamento%20da%20Table%20Clinic" class="link-primary">
+  <!-- Desde 06/12/2026 o botão abre /comece: três perguntas que montam a
+       mensagem do WhatsApp (o que já tentou, o que mais pesa, melhor horário).
+       De 16/10 a 05/12 ele abria o WhatsApp direto; a bio agendava igual ao
+       formulário antigo, mas só metade comparecia. A frase da bio continua
+       viajando na mensagem, montada em /js/comece-mensagem.js, e o agente lê
+       as respostas em sdr-table/src/inbound/entry.js. -->
+  <a href="/comece" class="link-primary">
     <span class="tag">Acompanhamento na Table Clinic</span>
     <span class="label">Quero uma conversa</span>
-    <span class="sublabel">Fale agora no WhatsApp com a equipe da Evelyn</span>
+    <span class="sublabel">Três perguntas rápidas e a equipe da Evelyn te chama no WhatsApp</span>
     <span class="arrow" aria-hidden="true">›</span>
   </a>
 
