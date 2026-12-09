@@ -559,6 +559,12 @@ app.get('/links',      (req, res) => res.sendFile(path.join(funil, 'links-bio.ht
 // Botão principal da bio desde 06/12/2026: três perguntas que montam a mensagem
 // do WhatsApp. Nada é enviado para cá além da contagem anônima abaixo.
 app.get('/comece',     (req, res) => res.sendFile(path.join(funil, 'comece.html')));
+// Funil da primeira consulta com a Evelyn (R$ 600, dez/2026): as mesmas três
+// perguntas da bio, página centrada nela, frase própria no WhatsApp do inbound
+// (o agente entra no modo consulta_evelyn). Obrigado = depois do pagamento na
+// InfinitePay, com o botão para a Karina agendar.
+app.get('/consulta-evelyn',          (req, res) => res.sendFile(path.join(funil, 'consulta-evelyn.html')));
+app.get('/obrigado-consulta-evelyn', (req, res) => res.sendFile(path.join(funil, 'obrigado-consulta-evelyn.html')));
 app.get('/table',      (req, res) => res.sendFile(path.join(funil, 'site_table.html')));
 app.get('/conversa',   (req, res) => res.sendFile(path.join(funil, 'formulario_captacao_table.html')));
 // Google Ads (Search fundo de funil): versão enxuta do /conversa — sem mapeamento
@@ -2202,15 +2208,20 @@ app.post('/api/capi/dossie-view', async (req, res) => {
 // formulário antigo (/conversa) nunca mediu abandono, e a decisão de trocar a
 // bio para WhatsApp direto em 16/10/2026 foi tomada sem esse número.
 const COMECE_ETAPAS = new Set(['view', 'inicio', 'completo', 'whatsapp']);
+// A página da primeira consulta com a Evelyn usa o mesmo contador, com
+// prefixo próprio, para os dois funis não se misturarem no painel.
+const COMECE_PAGINAS = { comece: 'comece', consulta_evelyn: 'consulta_evelyn' };
 app.post('/api/comece/evento', express.text({ type: '*/*', limit: '1kb' }), (req, res) => {
   res.status(204).end();
   let etapa = null;
+  let prefixo = 'comece';
   try {
     const corpo = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     etapa = String(corpo.etapa || '');
+    prefixo = COMECE_PAGINAS[corpo.pagina] || 'comece';
   } catch { return; }
   if (!COMECE_ETAPAS.has(etapa)) return;
-  metricsIncr(`comece_${etapa}`).catch(() => {});
+  metricsIncr(`${prefixo}_${etapa}`).catch(() => {});
 });
 
 // ─── /comece: respostas + WhatsApp para o resgate ───────────────────────────
@@ -2279,11 +2290,12 @@ app.post('/api/comece/lead', async (req, res) => {
   } catch {}
 
   res.status(202).json({ ok: true });
-  metricsIncr('comece_lead').catch(() => {});
+  const prefixo = st.de === 'evelyn' ? 'consulta_evelyn' : 'comece';
+  metricsIncr(`${prefixo}_lead`).catch(() => {});
   try {
     await forwardComeceToSDR({ telefone, mensagem: ComeceMensagem.montarMensagem(st) });
   } catch (err) {
-    metricsIncr('comece_lead_falha').catch(() => {});
+    metricsIncr(`${prefixo}_lead_falha`).catch(() => {});
     console.error(`[comece] resgate não registrado no SDR: ${err.message}`);
   }
 });
@@ -4618,6 +4630,9 @@ const DASH_METRICS = [
   'conversa_lead',
   // Página de perguntas da bio (/comece), desde 06/12/2026.
   'comece_view', 'comece_inicio', 'comece_completo', 'comece_whatsapp', 'comece_lead', 'comece_lead_falha',
+  // Página da primeira consulta com a Evelyn (/consulta-evelyn), desde dez/2026.
+  'consulta_evelyn_view', 'consulta_evelyn_inicio', 'consulta_evelyn_completo', 'consulta_evelyn_whatsapp',
+  'consulta_evelyn_lead', 'consulta_evelyn_lead_falha',
   'abandoned_cart', 'waiting_payment',
   'purchases', 'revenue_cents', 'refunds',
   'recovery_sent', 'recovery_converted', 'recovery_revenue_cents',
