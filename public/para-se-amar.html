@@ -73,10 +73,16 @@ b{font-weight:600}
 .top span:last-child{color:var(--muted);font-weight:500;letter-spacing:.2em}
 
 /* hero */
-.hero{padding-top:24px}
-.hero .sub{font-size:17px;line-height:1.5;margin:12px 0 0;max-width:34ch}
-.mock{margin:18px -22px 0;background:var(--paper);display:flex;justify-content:center;padding:6px 0}
-.mock img{width:min(64%,380px)}
+.hero{padding-top:20px}
+.byline{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.byline img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid #fff;box-shadow:0 4px 12px rgba(44,32,24,.15)}
+.byline b{display:block;font-weight:600;font-size:15px;line-height:1.2}
+.byline span{font-size:13px;color:var(--muted);line-height:1.3}
+.hero h1{font-size:clamp(31px,8.4vw,52px)}
+.book{position:relative;width:min(84%,420px);margin:26px auto 0}
+.book img{width:100%;border-radius:2px 5px 5px 2px;box-shadow:0 30px 44px -16px rgba(44,32,24,.38),0 8px 18px rgba(44,32,24,.12)}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4.5%;border-radius:2px 0 0 2px;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.02) 70%,rgba(255,255,255,.18));pointer-events:none}
+.hero .sub{font-size:17px;line-height:1.5;margin:26px 0 0}
 .ctaBox{margin-top:18px}
 .btn{display:block;width:100%;border:none;font:600 17px/1.2 var(--sans);letter-spacing:.01em;padding:19px 24px;border-radius:999px;cursor:pointer;text-decoration:none;text-align:center;background:var(--moss);color:var(--cream);box-shadow:0 12px 26px rgba(61,74,53,.28);transition:transform .15s,background .15s}
 .btn:hover{background:var(--moss2)}.btn:active{transform:scale(.985)}
@@ -133,8 +139,9 @@ b{font-weight:600}
 .titles li::before{content:"Nº";font:600 10px var(--sans);letter-spacing:.14em;color:var(--terra);margin-right:10px;vertical-align:3px}
 
 /* autora */
-.author{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
-.author img{width:120px;height:150px;object-fit:cover;object-position:50% 15%;border-radius:14px}
+.author .ph{margin:0 -22px 18px;position:relative}
+.author .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%}
+.author .ph span{position:absolute;left:22px;bottom:14px;font:600 10.5px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#fff;background:rgba(44,32,24,.55);padding:6px 10px;border-radius:999px}
 .author .n{font-family:var(--serif);font-size:24px;color:var(--moss);line-height:1.1}
 .author .b{font-size:15px;color:var(--muted);line-height:1.5;margin-top:6px}
 
@@ -182,15 +189,15 @@ b{font-weight:600}
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span>Evelyn Liu</span><span>Novo livro</span></div>
 
   <!-- HERO -->
   <section class="hero">
-    <div class="lab">Para as dores que não aparecem no exame</div>
+    <div class="byline"><img src="images/evelyn-avatar.jpg" alt="Evelyn Liu" width="52" height="52"/><div><b>Evelyn Liu</b><span>Palestrante TEDx · autora de <i>Gordura não existe</i></span></div></div>
+    <div class="lab">Novo livro</div>
     <h1>Um remédio para quem chegou ao fim do ano <em>cansada de dentro pra fora.</em></h1>
+    <div class="book"><img src="images/para-se-amar-capa.jpg" alt="Capa do livro Para se amar, de Evelyn Liu" width="760" height="1216" fetchpriority="high"/></div>
     <p class="sub">102 reflexões para ler devagar, uma por dia, e voltar a se tratar com a delicadeza que você oferece para todo mundo.</p>
-    <div class="mock"><img src="images/para-se-amar-mockup.jpg" alt="Livro Para se amar, de Evelyn Liu" width="880" height="1152"/></div>
-    <div class="ctaBox">
+    <div class="ctaBox" id="heroCta">
       <a class="btn" href="#oferta" onclick="return buy('hero')">Quero o meu por R$ <span class="pr">29,90</span></a>
       <p class="micro">Livro digital · PDF e EPUB · acesso imediato</p>
     </div>
@@ -224,6 +231,14 @@ b{font-weight:600}
     <p>Mais de 500 mil pessoas passaram a acompanhar essas conversas. E muitas escreveram dizendo que dez, quinze minutos ali fizeram elas olharem para a própria vida de outro jeito.</p>
     <div class="quote">“Este livro nasceu para conversar com essas dores. Não para diagnosticá-las. Não para prometer cura.”</div>
     <p><b>Para se amar</b> reúne essas conversas, reescritas para serem lidas. Em 10 partes, numa travessia que começa em você e termina na vida.</p>
+  </section>
+
+  <!-- AUTORA -->
+  <section style="padding-top:0" class="author">
+    <div class="ph"><img src="img/evelyn-tedx.jpg" alt="Evelyn Liu no palco do TEDx" width="680" height="943" loading="lazy"/><span>No palco do TEDx</span></div>
+    <div class="lab">Quem escreve</div>
+    <div class="n">Evelyn Liu</div>
+    <div class="b">Nutricionista comportamental, palestrante do TEDx e autora de <i>Gordura não existe</i>. Há quase dez anos conversa nas redes sobre as dores que a gente carrega em silêncio.</div>
   </section>
 
   <!-- FEED x LIVRO -->
@@ -303,18 +318,6 @@ b{font-weight:600}
     </ul>
   </section>
 
-  <!-- AUTORA -->
-  <section style="padding-top:0">
-    <div class="author">
-      <img src="img/evelyn-tedx.jpg" alt="Evelyn Liu no palco do TEDx" loading="lazy"/>
-      <div>
-        <div class="lab">Quem escreve</div>
-        <div class="n">Evelyn Liu</div>
-        <div class="b">Nutricionista comportamental, palestrante do TEDx e autora de <i>Gordura não existe</i>. Há quase dez anos conversa nas redes sobre as dores que a gente carrega em silêncio.</div>
-      </div>
-    </div>
-  </section>
-
   <!-- OFERTA -->
   <section id="oferta" style="padding-top:10px">
     <div class="offer">
@@ -363,9 +366,9 @@ b{font-weight:600}
 document.querySelectorAll('span.pr').forEach(function(e){e.textContent=CONFIG.PRICE;});
 document.querySelectorAll('span.pa').forEach(function(e){e.textContent=CONFIG.PRICE_AFTER;});
 (function(){
-  var bar=document.getElementById('ctaFixed'),offer=document.getElementById('oferta');
+  var bar=document.getElementById('ctaFixed'),offer=document.getElementById('oferta'),hero=document.getElementById('heroCta');
   function onScroll(){
-    var past=window.pageYOffset>window.innerHeight*0.9;
+    var h=hero.getBoundingClientRect(),past=!(h.top<window.innerHeight&&h.bottom>0);
     var r=offer.getBoundingClientRect(),inOffer=r.top<window.innerHeight&&r.bottom>0;
     bar.classList.toggle('show',past&&!inOffer);
   }
