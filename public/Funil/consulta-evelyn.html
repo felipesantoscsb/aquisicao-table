@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>Primeira consulta com a Evelyn Liu · Table Clinic</title>
-<meta name="description" content="Três perguntas rápidas e a sua mensagem chega pronta no WhatsApp da equipe da Evelyn Liu, para marcar a sua primeira consulta com ela."/>
+<meta name="description" content="Três perguntas rápidas e a sua mensagem chega pronta no WhatsApp da equipe da Evelyn Liu, para conversar sobre a sua primeira consulta com ela."/>
 <meta name="robots" content="noindex,follow"/>
 <link rel="canonical" href="https://www.evelynliu.com.br/consulta-evelyn"/>
 <meta name="theme-color" content="#3D4A35"/>
@@ -54,9 +54,24 @@ textarea{min-height:84px;resize:vertical;margin-top:12px}
 .prev[hidden]{display:none}
 .como{margin-top:26px;background:var(--cream);color:var(--moss-dk);border-radius:18px;padding:20px}
 .como h2{font:500 13px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-dk);margin-bottom:10px}
-.como p{font-size:15px;line-height:1.55}
-.como p+p{margin-top:8px}
-.como .valor{font:500 30px/1 'Jost',sans-serif;color:var(--moss);margin:4px 0 10px;font-variant-numeric:lining-nums}
+.como ol{list-style:none;counter-reset:passo;display:grid;gap:12px}
+.como li{counter-increment:passo;display:flex;gap:12px;font-size:15px;line-height:1.5}
+.como li:before{content:counter(passo);flex:none;width:26px;height:26px;border-radius:50%;background:var(--moss);color:var(--cream);font:500 14px/26px 'Jost',sans-serif;text-align:center;font-variant-numeric:lining-nums}
+.avaliacoes{margin-top:30px}
+.avaliacoes[hidden]{display:none}
+.avaliacoes h2{font:500 28px/1.12 'Cormorant Garamond',serif}
+.avaliacoes h2 em{font-style:italic;color:#E4A87C}
+.sub3{margin:8px 0 16px;color:var(--mut);font-weight:300;font-size:14px}
+.reviews{display:grid;gap:12px}
+.review{background:var(--cream);color:var(--moss-dk);border-radius:16px;padding:20px 20px 16px}
+.review__stars{color:var(--terra);letter-spacing:.18em;font-size:14px;margin-bottom:8px}
+.review blockquote{font:500 22px/1.25 'Cormorant Garamond',serif;font-style:italic;color:var(--moss-dk);margin-bottom:10px}
+.review__meta{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(50,61,43,.62)}
+.review__meta b{color:var(--moss);font-weight:500}
+.review details{margin-top:10px}
+.review summary{font-size:13px;font-weight:500;color:var(--terra-dk);cursor:pointer}
+.review details p{font-size:14px;line-height:1.65;padding-top:8px;font-weight:300;color:var(--moss-dk)}
+.reviews-link{display:inline-block;margin-top:16px;font-size:14px;color:var(--cream);text-underline-offset:3px}
 .trust{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;font-size:14px;color:var(--mut);font-weight:300}
 .trust div{display:flex;gap:10px}
 .trust div:before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--terra);margin-top:9px}
@@ -122,11 +137,19 @@ fbq('track', 'PageView');
   <div class="prev" id="prev" hidden></div>
 
   <section class="como" aria-labelledby="tc">
-    <h2 id="tc">Como funciona a primeira consulta</h2>
-    <p class="valor">R$ 600</p>
-    <p>A consulta é com a própria Evelyn. O pagamento é feito antes, para garantir o seu horário com ela.</p>
-    <p>Se depois da consulta você seguir para o acompanhamento com a Evelyn, esse valor é abatido.</p>
-    <p>Depois do pagamento, a Karina, que cuida da agenda da Evelyn, combina o dia e o horário com você pelo WhatsApp.</p>
+    <h2 id="tc">Como funciona</h2>
+    <ol>
+      <li>Você responde as três perguntas e envia a mensagem pelo WhatsApp.</li>
+      <li>A equipe da Evelyn continua a conversa por lá e te explica como é a primeira consulta com ela.</li>
+      <li>A Karina, que cuida da agenda da Evelyn, combina o dia e o horário com você.</li>
+    </ol>
+  </section>
+
+  <section class="avaliacoes" id="avaliacoes" aria-labelledby="ta">
+    <h2 id="ta">Quem já passou pela <em>Table Clinic</em></h2>
+    <p class="sub3">Relatos públicos de pacientes, publicados nas avaliações do Google.</p>
+    <div class="reviews" id="reviews"></div>
+    <a class="reviews-link" id="reviewsLink" href="https://www.google.com/maps/place/Table+Clinic" target="_blank" rel="noopener">Ver todas as avaliações no Google</a>
   </section>
 
   <div class="trust">
@@ -138,6 +161,28 @@ fbq('track', 'PageView');
   <p class="note">Ao enviar, suas respostas e seu WhatsApp vão para a equipe da Evelyn, só para conversar com você sobre a consulta. <a href="/legal">Privacidade e termos</a></p>
 </main>
 
+<script src="https://tableclinic.com.br/js/google-reviews.v1.js"></script>
+<script>
+  // Avaliações reais do Google, da base curada em tableclinic.com.br (só as
+  // com approvedForMarketing), as mesmas da oferta da Evelyn. As que citam a
+  // Evelyn vêm primeiro. Se a base não carregar, a seção some.
+  (function () {
+    var IDS = ['claudia-de-maria', 'fernanda-rodrigues-de-sa', 'gabriel-martins-de-oliveira', 'ana-souza'];
+    var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var base = (window.TABLE_GOOGLE_REVIEWS || []).filter(function (r) { return r.approvedForMarketing; });
+    var lista = IDS.map(function (id) { return base.find(function (r) { return r.id === id; }); }).filter(Boolean);
+    if (!lista.length) { document.getElementById('avaliacoes').hidden = true; return; }
+    document.getElementById('reviews').innerHTML = lista.map(function (r) {
+      return '<article class="review">'
+        + '<p class="review__stars" aria-label="' + r.rating + ' de 5 estrelas">' + '★'.repeat(r.rating) + '</p>'
+        + '<blockquote>“' + esc(r.featuredExcerpt) + '”</blockquote>'
+        + '<p class="review__meta"><b>' + esc(r.author) + '</b> · avaliação no Google</p>'
+        + '<details><summary>Ler avaliação completa</summary><p>' + esc(r.fullText) + '</p></details>'
+        + '</article>';
+    }).join('');
+    if (lista[0].businessProfileUrl) document.getElementById('reviewsLink').href = lista[0].businessProfileUrl;
+  })();
+</script>
 <script src="/js/comece-mensagem.js?v=4"></script>
 <script>
 (function () {

@@ -79,16 +79,21 @@ test('o servidor aceita a origem evelyn e conta o funil à parte', () => {
   }
 });
 
-test('copy: valor, abatimento, pagamento antes, sem pré-consulta e sem promessa de resultado', () => {
-  assert.match(html, /R\$ 600/);
-  assert.match(html, /abatido/);
-  assert.match(html, /pagamento é feito antes/);
+test('copy: sem preço na página (o valor vem na conversa), sem pré-consulta e sem promessa de resultado', () => {
+  assert.doesNotMatch(html, /R\$ ?\d|\b600\b(?!;)|abatid|pagamento/i, 'o preço fica para o WhatsApp, depois de gerar valor');
   assert.match(html, /Mais de 500 mulheres acompanhadas/);
   assert.doesNotMatch(html, /pr[eé]-consulta/i, 'a Evelyn não faz pré-consulta');
   for (const pagina of [html, obrigado]) {
     assert.doesNotMatch(pagina, /emagre|perder peso|quilos|kg\b/i, 'sem prometer resultado');
     assert.ok(!pagina.includes('—'), 'sem travessão na copy');
   }
+});
+
+test('avaliações do Google: mesma base curada da oferta, só aprovadas, seção some sem base', () => {
+  assert.match(html, /src="https:\/\/tableclinic\.com\.br\/js\/google-reviews\.v1\.js"/);
+  assert.match(html, /approvedForMarketing/);
+  assert.match(html, /'claudia-de-maria', 'fernanda-rodrigues-de-sa'/, 'as que citam a Evelyn vêm primeiro');
+  assert.match(html, /getElementById\('avaliacoes'\)\.hidden = true/);
 });
 
 test('o obrigado abre o WhatsApp da Karina para agendar', () => {
