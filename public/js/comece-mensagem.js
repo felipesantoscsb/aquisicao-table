@@ -20,7 +20,19 @@
   // vira 'direto' em silêncio. Sem ?de, ou com valor desconhecido, é bio.
   var ORIGENS = { bio: 'Vim pela bio', site: 'Vim pelo site', blog: 'Vim pelo blog' };
   var NUCLEO = 'e quero saber mais sobre o acompanhamento da Table Clinic.';
-  function origem(de) { return Object.prototype.hasOwnProperty.call(ORIGENS, de) ? de : 'bio'; }
+  // Funil da primeira consulta com a Evelyn (/consulta-evelyn, dez/2026): frase
+  // própria, sem a da Table. O agente casa "primeira consulta com a Evelyn"
+  // (sdr-table, NUCLEO_EVELYN em src/inbound/entry.js) e entra no modo
+  // consulta_evelyn. As perguntas e os rótulos são os mesmos da bio.
+  var FRASE_EVELYN = 'Quero saber mais sobre a primeira consulta com a Evelyn Liu.';
+  function origem(de) {
+    if (de === 'evelyn') return 'evelyn';
+    return Object.prototype.hasOwnProperty.call(ORIGENS, de) ? de : 'bio';
+  }
+  function fraseDeEntrada(de) {
+    var o = origem(de);
+    return o === 'evelyn' ? FRASE_EVELYN : ORIGENS[o] + ' ' + NUCLEO;
+  }
 
   var TENTATIVAS = [
     ['dieta', 'Dieta ou cortar carboidrato'],
@@ -80,7 +92,7 @@
 
   function montarMensagem(st) {
     var nome = limparNome(st.nome);
-    var frase = ORIGENS[origem(st.de)] + ' ' + NUCLEO;
+    var frase = fraseDeEntrada(st.de);
     var linhas = [(nome ? 'Oi! Meu nome é ' + nome + '. ' : 'Oi! ') + frase, ''];
 
     var tent = emOrdem(TENTATIVAS, st.tentativas).map(function (c) { return minusculaInicial(rotulo(TENTATIVAS, c)); });
@@ -92,7 +104,7 @@
   }
 
   var api = {
-    TENTATIVAS: TENTATIVAS, PESOS: PESOS, ORIGENS: ORIGENS, origem: origem,
+    TENTATIVAS: TENTATIVAS, PESOS: PESOS, ORIGENS: ORIGENS, origem: origem, FRASE_EVELYN: FRASE_EVELYN,
     montarMensagem: montarMensagem, completa: completa,
     limparNome: limparNome, limparWhatsapp: limparWhatsapp, whatsappValido: whatsappValido,
   };
