@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Para se amar | O novo livro de Evelyn Liu</title>
+<meta name="description" content="102 reflexões para as dores que não aparecem no exame. O novo livro de Evelyn Liu, para ler devagar, uma reflexão por dia."/>
+<meta property="og:title" content="Para se amar | O novo livro de Evelyn Liu"/>
+<meta property="og:description" content="102 reflexões para as dores que não aparecem no exame."/>
+<meta property="og:image" content="https://evelynliu.com.br/images/para-se-amar-og.jpg"/>
+<meta property="og:url" content="https://evelynliu.com.br/para-se-amar"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Para se amar · Evelyn Liu"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet"/>
+<script>
+/* ===== CONFIG: tudo que muda no lançamento fica aqui ===== */
+var CONFIG={
+  CHECKOUT_URL:"https://pay.cakto.com.br/3ejnr9s_1438936", // produto na Cakto (produto novo: cadastrar o webhook dele também, senão não chega Purchase)
+  PIXEL_ID:"1622316864923664",// pixel dos livros (mesmo do Cores). NUNCA o pixel principal de emagrecimento.
+  PRICE:"29,90", PRICE_NUM:29.90,
+  PRICE_AFTER:"39,90"         // preço depois do lançamento (texto honesto, sem âncora inventada)
+};
+function getCookie(n){var m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)'));return m?m[2]:null;}
+function track(){if(window.fbq&&CONFIG.PIXEL_ID){try{fbq.apply(null,arguments);}catch(e){}}}
+(function(){if(!CONFIG.PIXEL_ID)return;var f=new URLSearchParams(location.search).get('fbclid');if(f&&!getCookie('_fbc')){document.cookie='_fbc=fb.1.'+Date.now()+'.'+f+'; path=/; max-age=7776000; SameSite=Lax; domain=.evelynliu.com.br';}
+!function(a,b,e,v,n,t,s){if(a.fbq)return;n=a.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!a._fbq)a._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq('init',CONFIG.PIXEL_ID);fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'para-se-amar',content_type:'product',value:CONFIG.PRICE_NUM,currency:'BRL'});})();
+
+/* Atribuição canônica (mesmo formato do quiz-cakto: cookies table_attr_first/latest) */
+var ATTR_KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+function attrFromUrl(){try{var p=new URLSearchParams(location.search),v={};ATTR_KEYS.forEach(function(k){var x=p.get(k);if(x&&x.trim())v[k]=x.trim().slice(0,250);});if(Object.keys(v).length)v.captured_at=Math.floor(Date.now()/1000);return v;}catch(e){return {};}}
+function attrReadCookie(n){try{return JSON.parse(decodeURIComponent(getCookie(n)||'')||'{}');}catch(e){return {};}}
+function attrWriteCookie(n,o){try{document.cookie=n+'='+encodeURIComponent(JSON.stringify(o))+';path=/;max-age='+(60*60*24*90)+';SameSite=Lax';}catch(e){}}
+function persistAttribution(){try{var inc=attrFromUrl(),first=attrReadCookie('table_attr_first');Object.keys(inc).forEach(function(k){if(first[k]===undefined||first[k]==='')first[k]=inc[k];});var latest=Object.keys(inc).length?inc:attrReadCookie('table_attr_latest');if(Object.keys(first).length)attrWriteCookie('table_attr_first',first);if(Object.keys(latest).length)attrWriteCookie('table_attr_latest',latest);return {first:first,latest:latest};}catch(e){return {first:{},latest:{}};}}
+persistAttribution();
+
+/* Vai pro checkout levando as UTMs do último toque e um sck próprio (volta no webhook da Cakto como data.sck).
+   InitiateCheckout NÃO é disparado aqui: a Cakto já envia (evita duplicidade). */
+function buy(origem){
+  if(!CONFIG.CHECKOUT_URL){document.getElementById('oferta').scrollIntoView({behavior:'smooth'});console.warn('CHECKOUT_URL vazio');return false;}
+  var a=persistAttribution().latest||{},u=new URL(CONFIG.CHECKOUT_URL);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(a[k])u.searchParams.set(k,a[k]);});
+  var sck='psa_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  u.searchParams.set('sck',sck);
+  track('trackCustom','CheckoutClick',{origem:origem||'',content_name:'para-se-amar'});
+  setTimeout(function(){location.href=u.toString();},120);
+  return false;
+}
+</script>
+<style>
+:root{--moss:#3D4A35;--moss2:#2F3A29;--terra:#B97040;--terra2:#A15F33;--cream:#F8F4EE;--paper:#EDE6DC;--brown:#2C2018;--muted:#7A6E62;--line:#E4DBCE;
+--serif:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;--sans:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream);color:var(--brown);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.62}
+body{overflow-x:hidden;padding-bottom:92px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:620px;margin:0 auto;padding:0 22px}
+section{padding:52px 0}
+.lab{font:600 11px/1.4 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--terra)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(33px,8.8vw,54px);line-height:1.04;letter-spacing:-.01em;color:var(--moss);margin:14px 0 0}
+h1 em,h2 em{font-style:italic}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,7vw,38px);line-height:1.1;color:var(--moss);margin:10px 0 18px}
+p{font-size:17px;margin-bottom:14px}
+p.big{font-size:19px;line-height:1.55}
+.dim{color:var(--muted)}
+b{font-weight:600}
+
+/* topo */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase}
+.top span:last-child{color:var(--muted);font-weight:500;letter-spacing:.2em}
+
+/* hero */
+.hero{padding-top:24px}
+.hero .sub{font-size:17px;line-height:1.5;margin:12px 0 0;max-width:34ch}
+.mock{margin:18px -22px 0;background:var(--paper);display:flex;justify-content:center;padding:6px 0}
+.mock img{width:min(64%,380px)}
+.ctaBox{margin-top:18px}
+.btn{display:block;width:100%;border:none;font:600 17px/1.2 var(--sans);letter-spacing:.01em;padding:19px 24px;border-radius:999px;cursor:pointer;text-decoration:none;text-align:center;background:var(--moss);color:var(--cream);box-shadow:0 12px 26px rgba(61,74,53,.28);transition:transform .15s,background .15s}
+.btn:hover{background:var(--moss2)}.btn:active{transform:scale(.985)}
+.btn.terra{background:var(--terra);box-shadow:0 12px 26px rgba(185,112,64,.32)}.btn.terra:hover{background:var(--terra2)}
+.micro{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pills span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted);background:#fff8}
+
+/* ano */
+.year{background:var(--moss);color:var(--cream)}
+.year h2{color:var(--cream)}
+.year p{color:#E9E3D8}
+.year .lab{color:#E3B48C}
+.lines{list-style:none;margin:20px 0 24px;border-top:1px solid rgba(248,244,238,.2)}
+.lines li{padding:13px 0;border-bottom:1px solid rgba(248,244,238,.2);font-family:var(--serif);font-size:20px;line-height:1.3}
+.year .turn{font-family:var(--serif);font-style:italic;font-size:23px;line-height:1.35;color:#fff;margin-top:22px}
+
+/* citação */
+.quote{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.38;color:var(--moss);border-left:2px solid var(--terra);padding-left:18px;margin:22px 0}
+
+/* feed x livro */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.vs div{border-radius:16px;padding:18px 16px;font-size:15px;line-height:1.5}
+.vs .a{background:#fff;border:1px solid var(--line);color:var(--muted)}
+.vs .b{background:var(--moss);color:var(--cream)}
+.vs b{display:block;font:600 10.5px var(--sans);letter-spacing:.26em;text-transform:uppercase;margin-bottom:8px}
+.vs .b b{color:#E3B48C}
+
+/* bula */
+.bula{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(44,32,24,.07)}
+.bula .hd{background:var(--moss);color:var(--cream);padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+.bula .hd strong{font-family:var(--serif);font-weight:400;font-size:24px}
+.bula .hd span{font:600 10.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;opacity:.8}
+.bula dl{padding:4px 22px 10px}
+.bula dt{font:600 10.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--moss);margin-top:18px}
+.bula dd{font-size:16px;padding:6px 0 16px;border-bottom:1px solid var(--line)}
+.bula dd:last-of-type{border-bottom:none}
+.parts{list-style:none;margin-top:4px}
+.parts li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.parts li:last-child{border-bottom:none}
+.parts li i{font-style:normal;color:var(--terra);font-weight:600;margin-right:8px;font-size:13px}
+.parts li span:last-child{color:var(--muted);font-size:13.5px;white-space:nowrap}
+
+/* trechos */
+.trechos{display:grid;gap:14px;margin-top:8px}
+.trecho{background:var(--paper);border-radius:16px;padding:22px 22px 18px}
+.trecho p{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.4;color:var(--moss);margin:0}
+.trecho small{display:block;margin-top:12px;font:600 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--terra)}
+
+/* dentro */
+.inside{border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(44,32,24,.12);margin:18px 0 22px}
+.titles{list-style:none;columns:1}
+.titles li{font-family:var(--serif);font-size:19px;line-height:1.3;padding:10px 0;border-bottom:1px solid var(--line);color:var(--moss)}
+.titles li::before{content:"Nº";font:600 10px var(--sans);letter-spacing:.14em;color:var(--terra);margin-right:10px;vertical-align:3px}
+
+/* autora */
+.author{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
+.author img{width:120px;height:150px;object-fit:cover;object-position:50% 15%;border-radius:14px}
+.author .n{font-family:var(--serif);font-size:24px;color:var(--moss);line-height:1.1}
+.author .b{font-size:15px;color:var(--muted);line-height:1.5;margin-top:6px}
+
+/* oferta */
+.offer{background:#fff;border:2px solid var(--moss);border-radius:22px;padding:26px 22px;box-shadow:0 18px 40px rgba(44,32,24,.09)}
+.offer .row{display:flex;gap:16px;align-items:center}
+.offer .row img{width:96px;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.offer h3{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--moss);line-height:1.05}
+.offer h3 em{font-style:italic}
+.check{list-style:none;margin:18px 0 6px}
+.check li{padding:10px 0 10px 30px;position:relative;font-size:15.5px;border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:none}
+.check li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--terra)}
+.price{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px}
+.price .now{font-family:var(--serif);font-size:50px;line-height:1;color:var(--moss)}
+.price .now small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:6px}
+.after{font-size:14px;color:var(--terra2);font-weight:600;margin-bottom:16px}
+.guar{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:14px;color:var(--muted);line-height:1.5}
+.guar .seal{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--terra);color:var(--terra);display:flex;align-items:center;justify-content:center;font:600 13px var(--sans)}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:500;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--terra);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;font-size:15.5px;color:#4A3D33}
+
+/* fecho */
+.fim{text-align:center;padding:60px 0 40px}
+.fim .cap{display:inline-flex;width:64px;height:26px;border-radius:14px;border:1.5px solid var(--moss);overflow:hidden;transform:rotate(-24deg);margin-bottom:26px}
+.fim .cap i{flex:1}.fim .cap i:last-child{background:var(--terra)}
+.fim p.f{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.35;color:var(--moss);max-width:20ch;margin:0 auto 26px}
+.disc{font-size:12px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding:18px 0 30px}
+
+/* barra fixa */
+.cta-fixed{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:rgba(248,244,238,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(120%);transition:transform .28s ease}
+.cta-fixed.show{transform:none}
+.cta-fixed .inner{max-width:580px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.cta-fixed .pr{font-family:var(--serif);font-size:22px;color:var(--moss);white-space:nowrap;line-height:1}
+.cta-fixed .pr small{display:block;font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.cta-fixed .btn{padding:15px 18px;font-size:15.5px}
+@media(min-width:700px){.trechos{grid-template-columns:1fr 1fr}.trecho:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>Evelyn Liu</span><span>Novo livro</span></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="lab">Para as dores que não aparecem no exame</div>
+    <h1>Um remédio para quem chegou ao fim do ano <em>cansada de dentro pra fora.</em></h1>
+    <p class="sub">102 reflexões para ler devagar, uma por dia, e voltar a se tratar com a delicadeza que você oferece para todo mundo.</p>
+    <div class="mock"><img src="images/para-se-amar-mockup.jpg" alt="Livro Para se amar, de Evelyn Liu" width="880" height="1152"/></div>
+    <div class="ctaBox">
+      <a class="btn" href="#oferta" onclick="return buy('hero')">Quero o meu por R$ <span class="pr">29,90</span></a>
+      <p class="micro">Livro digital · PDF e EPUB · acesso imediato</p>
+    </div>
+  </section>
+</div>
+
+<!-- O ANO -->
+<section class="year">
+  <div class="wrap">
+    <div class="lab">Sejamos honestas</div>
+    <h2>Que ano <em>pesado.</em></h2>
+    <p class="big">Ninguém precisa te contar. Você sentiu.</p>
+    <ul class="lines">
+      <li>Notícia difícil todo santo dia.</li>
+      <li>Discussão que dividiu família, amizade e grupo de WhatsApp.</li>
+      <li>Um mundo correndo mais rápido do que dá para acompanhar.</li>
+      <li>E um cansaço que não passa com uma noite de sono.</li>
+    </ul>
+    <p>Esse peso não aparece em exame nenhum. A culpa não aparece na radiografia. A comparação, o medo de decepcionar, o luto e o hábito de se abandonar para ser amada não mudam um marcador no sangue.</p>
+    <p>Mas doem. E a gente segue achando que deveria dar conta em silêncio.</p>
+    <p class="turn">Foi pensando nisso que a gente decidiu criar um remédio.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <!-- ORIGEM -->
+  <section>
+    <div class="lab">De onde ele veio</div>
+    <h2>Um remédio que é, na verdade, <em>uma conversa.</em></h2>
+    <p>Por anos, a Evelyn fez vídeos do jeito que as redes pedem: rápidos, cortados, cheios de estímulo. Até cansar. Um dia ela sentou na frente da câmera e simplesmente conversou. Sem cronômetro, com pausa, com tempo para terminar uma ideia.</p>
+    <p>Mais de 500 mil pessoas passaram a acompanhar essas conversas. E muitas escreveram dizendo que dez, quinze minutos ali fizeram elas olharem para a própria vida de outro jeito.</p>
+    <div class="quote">“Este livro nasceu para conversar com essas dores. Não para diagnosticá-las. Não para prometer cura.”</div>
+    <p><b>Para se amar</b> reúne essas conversas, reescritas para serem lidas. Em 10 partes, numa travessia que começa em você e termina na vida.</p>
+  </section>
+
+  <!-- FEED x LIVRO -->
+  <section style="padding-top:0">
+    <h2>“Mas isso não está no Instagram?”</h2>
+    <p>Parte da conversa, sim. O livro é outra coisa.</p>
+    <div class="vs">
+      <div class="a"><b>No feed</b>Passa entre um anúncio e outro. O algoritmo decide o que você vê. Some em 24 horas.</div>
+      <div class="b"><b>No livro</b>Reescrito para a página, sem cortes. Organizado por tema. Você abre na reflexão de que precisa hoje.</div>
+    </div>
+    <p class="dim" style="margin-top:18px">O feed foi feito para passar. O livro, para ficar na sua cabeceira.</p>
+  </section>
+
+  <!-- BULA -->
+  <section style="padding-top:0">
+    <div class="bula">
+      <div class="hd"><strong>Bula</strong><span>Leia com calma</span></div>
+      <dl>
+        <dt>Indicações</dt><dd>Para as dores que não aparecem no exame.</dd>
+        <dt>Composição</dt>
+        <dd><ul class="parts">
+          <li><span><i>01</i>Sobre se amar</span><span>15 reflexões</span></li>
+          <li><span><i>02</i>Sobre amar</span><span>6 reflexões</span></li>
+          <li><span><i>03</i>Sobre não se abandonar</span><span>13 reflexões</span></li>
+          <li><span><i>04</i>Sobre aquilo que dói</span><span>8 reflexões</span></li>
+          <li><span><i>05</i>Sobre mudar</span><span>13 reflexões</span></li>
+          <li><span><i>06</i>Sobre sentir</span><span>11 reflexões</span></li>
+          <li><span><i>07</i>Sobre estar aqui</span><span>8 reflexões</span></li>
+          <li><span><i>08</i>Sobre olhar o outro</span><span>12 reflexões</span></li>
+          <li><span><i>09</i>Sobre acreditar</span><span>8 reflexões</span></li>
+          <li><span><i>10</i>Sobre viver</span><span>8 reflexões</span></li>
+        </ul></dd>
+        <dt>Posologia</dt><dd>Uma reflexão por dia, devagar. Pode ser relida sempre que necessário.</dd>
+        <dt>Contraindicações</dt><dd>Nenhuma.</dd>
+        <dt>Ao persistirem os sintomas</dt><dd>Converse com alguém.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- TRECHOS -->
+  <section style="padding-top:0">
+    <div class="lab">Trechos do livro</div>
+    <h2>Algumas frases <em>para levar.</em></h2>
+    <div class="trechos">
+      <div class="trecho"><p>Algumas feridas não sangram e, ainda assim, reorganizam uma vida inteira.</p><small>Sobre aquilo que dói</small></div>
+      <div class="trecho"><p>Sentir não é perder o controle. Emoções trazem notícias, mas não precisam receber as chaves da casa.</p><small>Sobre sentir</small></div>
+      <div class="trecho"><p>Amor não é desaparecer dentro de alguém.</p><small>Sobre amar</small></div>
+    </div>
+  </section>
+
+  <!-- POR DENTRO -->
+  <section style="padding-top:0">
+    <div class="lab">Por dentro</div>
+    <h2>Feito para ser lido <em>devagar.</em></h2>
+    <div class="inside"><img src="images/para-se-amar-miolo.jpg" alt="Páginas internas do livro Para se amar" width="1232" height="935" loading="lazy"/></div>
+    <p>Algumas das 102 reflexões:</p>
+    <ul class="titles">
+      <li>Você não é difícil de amar</li>
+      <li>A liberdade de decepcionar</li>
+      <li>Não se incendeie para aquecer ninguém</li>
+      <li>Quem dá conta também cansa</li>
+      <li>Saudade não é convite para voltar</li>
+      <li>O direito de chorar</li>
+      <li>Nem tudo é sobre você</li>
+      <li>Não espere o velório para dizer</li>
+    </ul>
+  </section>
+
+  <!-- PARA QUEM -->
+  <section style="padding-top:0">
+    <h2>Para quem é</h2>
+    <ul class="check">
+      <li>Para quem cuida de todo mundo e não lembra a última vez que foi cuidada.</li>
+      <li>Para quem cobra de si o que nunca cobraria de uma amiga.</li>
+      <li>Para quem anda sem paciência para textão e sem tempo para terapia toda semana.</li>
+      <li>Para quem quer dar um presente de fim de ano que não seja mais uma coisa.</li>
+    </ul>
+  </section>
+
+  <!-- AUTORA -->
+  <section style="padding-top:0">
+    <div class="author">
+      <img src="img/evelyn-tedx.jpg" alt="Evelyn Liu no palco do TEDx" loading="lazy"/>
+      <div>
+        <div class="lab">Quem escreve</div>
+        <div class="n">Evelyn Liu</div>
+        <div class="b">Nutricionista comportamental, palestrante do TEDx e autora de <i>Gordura não existe</i>. Há quase dez anos conversa nas redes sobre as dores que a gente carrega em silêncio.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section id="oferta" style="padding-top:10px">
+    <div class="offer">
+      <div class="row">
+        <img src="images/para-se-amar-mockup.jpg" alt="" width="96"/>
+        <div><div class="lab">Lançamento</div><h3>Para se <em>amar</em></h3><p class="dim" style="margin:4px 0 0;font-size:14px">Evelyn Liu · 102 reflexões</p></div>
+      </div>
+      <ul class="check">
+        <li>O livro completo: 102 reflexões em 10 partes</li>
+        <li>Em PDF, com o projeto gráfico do livro, e em EPUB, que se ajusta ao celular, Kindle e Apple Books</li>
+        <li>Acesso imediato, seu para sempre</li>
+      </ul>
+      <div class="price"><span class="now">R$ <span class="pr">29,90</span><small> à vista no Pix ou cartão</small></span></div>
+      <p class="after">Preço de lançamento. Depois sobe para R$ <span class="pa">39,90</span>.</p>
+      <a class="btn terra" href="#" onclick="return buy('oferta')">Quero o meu agora</a>
+      <div class="guar"><div class="seal">7d</div><div>Se o livro não fizer sentido para você, peça o reembolso em até 7 dias. Sem perguntas.</div></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" style="padding-top:0">
+    <h2>Perguntas rápidas</h2>
+    <details><summary>Como recebo o livro?</summary><p>Assim que o pagamento é confirmado, você recebe por e-mail o acesso para baixar o PDF e o EPUB. No Pix, é na hora.</p></details>
+    <details><summary>Consigo ler no celular?</summary><p>Sim. O EPUB se ajusta à tela do celular e abre no Apple Books, no Google Play Livros e no Kindle. O PDF mantém o desenho do livro e fica lindo no tablet e no computador.</p></details>
+    <details><summary>Tem versão impressa?</summary><p>Ainda não. Ele nasce digital. Se ele encontrar o caminho dele, vai para o papel.</p></details>
+    <details><summary>Posso dar de presente?</summary><p>Pode. Compre com o seu e-mail e envie o arquivo para quem você quer cuidar. É um presente que chega na hora, mesmo em cima da data.</p></details>
+    <details><summary>O livro substitui terapia?</summary><p>Não, e ele diz isso logo na primeira página. É uma companhia para atravessar os dias, não um tratamento. Se a dor estiver grande demais, procure ajuda profissional.</p></details>
+  </section>
+
+  <!-- FECHO -->
+  <section class="fim">
+    <div class="cap"><i></i><i></i></div>
+    <p class="f">Ao persistirem os sintomas, converse com alguém.</p>
+    <p class="dim" style="margin-bottom:22px">E, enquanto isso, comece por você.</p>
+    <a class="btn" href="#" onclick="return buy('fim')">Quero o meu por R$ <span class="pr">29,90</span></a>
+  </section>
+
+  <p class="disc">Para se amar é um livro de reflexões. Não substitui acompanhamento psicológico, médico, nutricional ou qualquer outro cuidado profissional. Evelyn Liu.</p>
+</div>
+
+<div class="cta-fixed" id="ctaFixed"><div class="inner">
+  <div class="pr">R$ <span class="pr">29,90</span><small>Lançamento</small></div>
+  <a class="btn terra" href="#" onclick="return buy('barra')">Quero o meu</a>
+</div></div>
+<script>
+document.querySelectorAll('span.pr').forEach(function(e){e.textContent=CONFIG.PRICE;});
+document.querySelectorAll('span.pa').forEach(function(e){e.textContent=CONFIG.PRICE_AFTER;});
+(function(){
+  var bar=document.getElementById('ctaFixed'),offer=document.getElementById('oferta');
+  function onScroll(){
+    var past=window.pageYOffset>window.innerHeight*0.9;
+    var r=offer.getBoundingClientRect(),inOffer=r.top<window.innerHeight&&r.bottom>0;
+    bar.classList.toggle('show',past&&!inOffer);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
