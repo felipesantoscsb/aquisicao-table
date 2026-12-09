@@ -183,6 +183,8 @@ app.get('/mediakit',   (req, res) => res.sendFile(path.join(pub,   'mediakit.htm
 app.get('/palestras',  (req, res) => res.sendFile(path.join(pub,   'palestras.html')));
 app.get(['/para-se-amar', '/paraseamar'], (req, res) => res.sendFile(path.join(pub, 'para-se-amar.html')));
 app.get(['/acesso-para-se-amar', '/obrigado-para-se-amar'], (req, res) => res.sendFile(path.join(pub, 'acesso-para-se-amar.html')));
+app.get('/acesso-doses-para-se-amar', (req, res) => res.sendFile(path.join(pub, 'acesso-doses-para-se-amar.html')));
+app.get('/acesso-caderno-para-se-amar', (req, res) => res.sendFile(path.join(pub, 'acesso-caderno-para-se-amar.html')));
 // Proposta comercial de palestra para a Alma Talks (noindex, fora do sitemap).
 app.get('/alma-talks', (req, res) => res.sendFile(path.join(pub,   'alma-talks.html')));
 app.get('/protocolo-raiz', (req, res) => res.sendFile(path.join(funil, 'protocolo_raiz_bio.html')));

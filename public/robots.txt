@@ -11,6 +11,8 @@ Disallow: /obrigado-
 Disallow: /oferta-
 Disallow: /acesso-ebook
 Disallow: /acesso-para-se-amar
+Disallow: /acesso-doses-para-se-amar
+Disallow: /acesso-caderno-para-se-amar
 Disallow: /ebook/
 Disallow: /onboardingd
 Disallow: /raiz-B
