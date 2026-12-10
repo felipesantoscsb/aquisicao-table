@@ -78,6 +78,7 @@ async function notifyEvelynCommercialEvent({ eventId, eventType, phone, name, pa
 }
 
 const hubSync = require('./hubSync');
+const { ehRuptura } = require('./ruptura');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -552,6 +553,16 @@ app.get('/oferta-elite-isa',         (req, res) => res.sendFile(path.join(oferta
 app.get('/oferta-elite-pr-isa',      (req, res) => res.sendFile(path.join(ofertas, 'table-elite-pr-isa.html')));
 // Table Friday 2026: Premium R$ 1.197 + Volta às Aulas da Table (30/01/2027).
 // Link enviado pela Karina na conversa da Reativação do Hub; noindex.
+// A Ruptura (turma de 8 semanas com a Evelyn, dez/26): página de venda e a
+// página de obrigado/entrega (mesma URL na Cakto e no e-mail de acesso). noindex.
+app.get('/ruptura', (req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(ofertas, 'ruptura.html'));
+});
+app.get(['/obrigado-ruptura', '/acesso-ruptura'], (req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(funil, 'obrigado-ruptura.html'));
+});
 app.get('/table-friday',             (req, res) => res.sendFile(path.join(ofertas, 'table-friday.html')));
 // Table Friday com a Evelyn: semestral R$ 6.000 / trimestral R$ 3.600, 3 vagas.
 // Usada na venda para ex-pacientes da Evelyn (link da Karina); noindex.
@@ -4050,6 +4061,44 @@ app.post('/api/webhooks/cakto', async (req, res) => {
     // refId vai junto no log (só p/ referência), mas NÃO é usado como src.
     const srcCand = Object.fromEntries(CAKTO_SRC_CANDIDATES.map(k => [k, d[k] ?? null]));
     console.log(`[Cakto] evento=${event} id=${id} amount=${d.amount} fees=${d.fees} offer=${d.offer?.id} joinKeyCandidatos=${JSON.stringify(srcCand)} refId=${d.refId ?? null}`);
+
+    // A Ruptura: fora do fluxo do PR (sem Purchase no pixel principal, sem
+    // recuperação de Pix do Protocolo). Ver src/ruptura.js.
+    // O Hub recebe a compra e o reembolso com product_name 'A Ruptura': lá ela
+    // não conta como PR (is_pr = false) e serve para tirar quem comprou das
+    // reativações da Ruptura.
+    if (ehRuptura(d)) {
+      const statusHub = event === 'purchase_approved' ? 'purchase_approved'
+        : /chargeback/i.test(String(event)) ? 'chargeback'
+        : /refund|reembols|estorn/i.test(String(event)) ? 'refunded' : null;
+      if (statusHub) {
+        hubSync.notificarCompra(getRedis, 'cakto', {
+          transaction_id: id,
+          status: statusHub,
+          phone: normalizePhone(d.customer?.phone || ''),
+          email: d.customer?.email || null,
+          src_lead_id: extractCaktoJoinKey(d),
+          offer_id: d.offer?.id || null, offer_name: d.offer?.name || null,
+          product_name: 'A Ruptura',
+          value: typeof d.amount === 'number' ? d.amount : Number(d.amount) || null,
+          created_at: d.paidAt || d.createdAt || null,
+        }, { name: d.customer?.name || null });
+      }
+      if (event === 'purchase_approved') {
+        const phone = normalizePhone(d.customer?.phone || '');
+        await redisSet(`cakto:ruptura:${id}`, JSON.stringify({
+          transaction_id: id, value: typeof d.amount === 'number' ? d.amount : Number(d.amount) || null,
+          email: d.customer?.email || null, phone, offer_id: d.offer?.id || null,
+          coupon: d.coupon || d.couponCode || null, created_at: d.paidAt || d.createdAt || new Date().toISOString(),
+        }), 'EX', 60 * 60 * 24 * 365);
+        if (phone) cancelCheckoutRecovery(phone, 'compra Ruptura').catch(() => {});
+        if (phone) hubSync.cancelarCadenciaQuiz(phone).catch(() => {});
+        console.log(`[Cakto] compra da Ruptura registrada fora do fluxo do PR: ${id} | R$${d.amount}`);
+      } else {
+        console.log(`[Cakto] evento ${event} da Ruptura ignorado no fluxo do PR: ${id}`);
+      }
+      return;
+    }
 
     // 2) Compra aprovada → registra normalizado (isolado, prefixo cakto:)
     // Só o event 'purchase_approved' conta como venda. NÃO confiar em

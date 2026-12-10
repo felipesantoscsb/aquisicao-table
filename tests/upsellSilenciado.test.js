@@ -22,6 +22,7 @@ const UPSELL = [
   'obrigado-essential.html', 'obrigado-premium.html', 'obrigado-elite.html',
   'obrigado-essential-pr.html', 'obrigado-premium-pr.html', 'obrigado-elite-pr.html',
   'obrigado-evelyn.html',
+  'obrigado-ruptura.html',
 ];
 
 test('nenhuma página de obrigado de upsell toca a Meta', () => {
