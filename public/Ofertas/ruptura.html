@@ -130,6 +130,19 @@
     .autor{display:grid;gap:22px;align-items:center}
     .autor img{width:140px;height:auto;border-radius:4px;box-shadow:0 10px 28px rgba(60,40,25,.18)}
     @media(min-width:720px){.autor{grid-template-columns:160px 1fr}}
+    .gr__list{display:grid;gap:14px;margin-top:8px}
+    .gr__card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:22px 20px 18px}
+    .gr__stars{color:var(--terra-dk);letter-spacing:.18em;font-size:.9rem;margin-bottom:10px}
+    .gr__card blockquote{font-family:'Cormorant Garamond',serif;font-size:1.3rem;line-height:1.35;font-weight:500;color:var(--brown);margin:0 0 12px}
+    .gr__meta{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .gr__meta b{color:var(--moss);font-weight:600}
+    .gr__card details{margin-top:10px;border:0;padding:0}
+    .gr__card summary{font-size:.82rem;color:var(--terra-dk)}
+    .gr__card summary::after{content:none}
+    .gr__card details p{font-size:.88rem;line-height:1.7;color:var(--muted);padding-top:8px}
+    .gr__nota{font-size:.82rem;line-height:1.6;color:var(--muted);margin-top:16px}
+    .gr__link{display:inline-block;margin-top:10px;font-size:.86rem;font-weight:500;color:var(--moss)}
+    @media(min-width:720px){.gr__list{grid-template-columns:1fr 1fr}}
     .garantia{max-width:460px;margin:26px auto 0;font-size:.9rem;line-height:1.7;color:var(--muted);text-align:center}
 
     details{border-bottom:1px solid var(--line);padding:18px 0}
@@ -176,7 +189,7 @@
     <div><b>20h</b><small>toda segunda</small></div>
   </div>
   <a class="btn" href="#investimento">Quero entrar na turma</a>
-  <span class="sub-cta">Turma fundadora até 22/12: R$ 397 e os vídeos das festas liberados na hora.</span>
+  <span class="sub-cta">Turma fundadora até 22/12: R$ 397, com o livro da Evelyn na hora e os vídeos das festas.</span>
   <div class="hero__foto"><picture><source type="image/webp" srcset="/img/evelyn-tedx-400.webp 400w, /img/evelyn-tedx.webp 680w" sizes="(max-width:405px) 74vw, 300px"><img src="/img/evelyn-tedx.jpg?v=3" alt="Evelyn Liu palestrando em um palco" width="509" height="706" fetchpriority="high" decoding="async"></picture></div>
 </section>
 
@@ -200,6 +213,16 @@
       <h2>Evelyn Liu</h2>
       <p>Nutricionista comportamental, autora do livro <em>Gordura Não Existe</em> e fundadora da Table Clinic, onde a equipe já acompanhou mais de 500 mulheres, com nota média de satisfação 9,7 de 10 (pesquisa com as pacientes da Table, set/2026). Na Ruptura, ela dá as aulas ao vivo, e as nutricionistas da Table acompanham você no grupo.</p>
     </div>
+  </div>
+</section>
+
+<section class="bg-cream fade" id="avaliacoes" hidden>
+  <div class="inner">
+    <p class="label">Avaliações no Google</p>
+    <h2>Quem já passou <em>pela Table</em></h2>
+    <div class="gr__list" id="grLista"></div>
+    <p class="gr__nota">Avaliações públicas de pacientes do acompanhamento da Table Clinic. Cada experiência é única, e o caminho de cada pessoa é diferente.</p>
+    <a class="gr__link" id="grLink" href="https://www.google.com/maps/place/Table+Clinic" target="_blank" rel="noopener">Ver todas as avaliações no Google</a>
   </div>
 </section>
 
@@ -239,7 +262,7 @@
   <div class="inner">
     <p class="label">Para quem entra agora</p>
     <h2>Atravesse as festas <em>sem restrições e sem enfiar o pé na jaca</em></h2>
-    <p>Quem entra na turma fundadora não espera janeiro: recebe na hora o acesso ao grupo e 3 vídeos curtos da Evelyn para as festas. Nada de cortar, compensar ou fugir da mesa: é aproveitar a festa e voltar ao seu ritmo no dia seguinte.</p>
+    <p>Quem entra na turma fundadora não espera janeiro: recebe na hora o acesso ao grupo e o livro <em>Gordura Não Existe</em>, e até 15/12 chegam no grupo 3 vídeos curtos da Evelyn para as festas. Nada de cortar, compensar ou fugir da mesa: é aproveitar a festa e voltar ao seu ritmo no dia seguinte.</p>
     <ol>
       <li><strong>Antes da festa.</strong> Por que pular refeição para guardar espaço é o que vira exagero à noite.</li>
       <li><strong>Na mesa.</strong> Escolher o que você quer de verdade, comer com atenção e saber que repetir não é fracasso.</li>
@@ -305,11 +328,12 @@
         <li>Plantão semanal com as nutricionistas da Table</li>
         <li>Áudio de domingo da Evelyn</li>
         <li>Conversa individual com a nutri no fim, para alinhar os próximos passos</li>
-        <li>Bônus: 3 vídeos da Evelyn para as festas, sem restrições e sem enfiar o pé na jaca, com acesso imediato ao grupo</li>
-        <li>O que você pagar vira crédito no acompanhamento individual, se você fechar em até 30 dias depois da turma</li>
+        <li>Bônus: o livro <em>Gordura Não Existe</em>, da Evelyn, em PDF, na hora da compra</li>
+        <li>Bônus: 3 vídeos da Evelyn para as festas, sem restrições e sem enfiar o pé na jaca, no grupo até 15/12</li>
+        <li>Metade do que você pagar vira crédito no acompanhamento individual, se você fechar em até 30 dias depois da turma</li>
       </ul>
       <a class="btn btn--block" id="ctaCheckout" href="#investimento">Quero entrar na turma</a>
-      <p class="preco__garantia"><strong>7 dias de garantia a partir da compra:</strong> entre no grupo, assista aos vídeos das festas e, se não for para você, devolvemos o valor inteiro.</p>
+      <p class="preco__garantia"><strong>Garantia até 18/1:</strong> você assiste à primeira aula ao vivo, vive a primeira semana da turma e, se não for para você, devolvemos o valor inteiro.</p>
     </div>
     <p class="codigo" id="codigo">Fez o Protocolo Raiz? Use o código que chegou para você por WhatsApp ou e-mail e a turma sai por <strong>R$ 297</strong> ou 12x de R$ 30,76.</p>
   </div>
@@ -324,10 +348,10 @@
     <details><summary>Vou ter que falar ou aparecer na câmera?</summary><p>Não. Você participa do jeito que ficar confortável: pode só assistir, mandar a sua pergunta por escrito ou contar no grupo quando quiser.</p></details>
     <details><summary>Já fiz A Primeira Ruptura. É a mesma coisa?</summary><p>Não. A Primeira Ruptura é o mapa de 7 dias com os áudios da Evelyn. A Ruptura é a turma de 8 semanas, ao vivo, que trabalha os seis pilares da Table com a Evelyn e as nutris da Table.</p></details>
     <details><summary>Preciso ter feito o Protocolo Raiz?</summary><p>Não. Quem fez o Protocolo Raiz tem um código de desconto, mas a turma é aberta para todas.</p></details>
-    <details><summary>Como eu acesso depois de comprar?</summary><p>Na hora da compra, você recebe na tela e por e-mail o link do grupo da turma. É por lá que chegam o bônus das festas, o link das aulas e as práticas.</p></details>
+    <details><summary>Como eu acesso depois de comprar?</summary><p>Na hora da compra, você recebe na tela e por e-mail o link do grupo da turma, e no e-mail também vem o livro. Pelo grupo chegam os vídeos das festas (até 15/12), o link das aulas e as práticas.</p></details>
     <details><summary>Quanto tempo por semana eu preciso?</summary><p>A aula de segunda tem cerca de 1 hora e fica gravada. Durante a semana, você coloca em prática uma coisa só, pensada para caber na sua rotina, e participa do grupo quando puder.</p></details>
     <details><summary>Posso pagar no Pix?</summary><p>Sim. No checkout você escolhe Pix ou cartão em até 12x.</p></details>
-    <details><summary>E se eu entrar e sentir que não é para mim?</summary><p>Você tem 7 dias de garantia, contados da compra. Como o grupo e os vídeos das festas chegam na hora, dá para conhecer o jeito da Evelyn antes de decidir. Se não for para você, devolvemos o valor inteiro.</p></details>
+    <details><summary>E se eu entrar e sentir que não é para mim?</summary><p>A garantia vale até 18/1, uma semana depois da primeira aula. Assim você assiste à aula ao vivo, vive a primeira semana com o grupo e decide com calma. Se não for para você, é só pedir até essa data, e devolvemos o valor inteiro.</p></details>
     <details><summary>Onde acontecem as aulas?</summary><p>Online, ao vivo, pelo Zoom, toda segunda às 20h (horário de Brasília). Na semana de Carnaval, a aula é na quarta, 10/2.</p></details>
     <details><summary>A Ruptura substitui um acompanhamento de saúde?</summary><p>Não. A Ruptura é um programa educativo de nutrição comportamental e não substitui acompanhamento médico, psicológico ou psiquiátrico. Se você já está em tratamento por uma questão com a comida, converse antes com o profissional que te acompanha.</p></details>
   </div>
@@ -396,6 +420,29 @@
     ver();
     document.body.classList.add('tem-barra');
   })();
+</script>
+<script src="https://tableclinic.com.br/js/google-reviews.v1.js" defer></script>
+<script>
+  // Avaliações do Google da base curada em tableclinic.com.br (só as
+  // approvedForMarketing), as mesmas usadas nas outras páginas de oferta.
+  // Sem a base, a seção fica escondida.
+  addEventListener('DOMContentLoaded', function () {
+    const IDS = ['fernanda-rodrigues-de-sa', 'bruna-chahud', 'gabriel-martins-de-oliveira', 'ana-souza'];
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const base = (window.TABLE_GOOGLE_REVIEWS || []).filter(r => r.approvedForMarketing);
+    const lista = IDS.map(id => base.find(r => r.id === id)).filter(Boolean);
+    if (!lista.length) return;
+    document.getElementById('grLista').innerHTML = lista.map(r => `
+      <article class="gr__card">
+        <p class="gr__stars" aria-label="${r.rating} de 5 estrelas">${'\u2605'.repeat(r.rating)}</p>
+        <blockquote>\u201c${esc(r.featuredExcerpt)}\u201d</blockquote>
+        <p class="gr__meta"><b>${esc(r.author)}</b> · avaliação no Google</p>
+        <details><summary>Ler a avaliação completa</summary><p>${esc(r.fullText)}</p></details>
+      </article>`).join('');
+    if (lista[0].businessProfileUrl) document.getElementById('grLink').href = lista[0].businessProfileUrl;
+    const s = document.getElementById('avaliacoes');
+    s.hidden = false; s.classList.add('in');
+  });
 </script>
 </body>
 </html>
