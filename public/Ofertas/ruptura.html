@@ -350,6 +350,7 @@
     <details><summary>Preciso ter feito o Protocolo Raiz?</summary><p>Não. Quem fez o Protocolo Raiz tem um código de desconto, mas a turma é aberta para todas.</p></details>
     <details><summary>Como eu acesso depois de comprar?</summary><p>Na hora da compra, você recebe na tela e por e-mail o link do grupo da turma, e no e-mail também vem o livro. Pelo grupo chegam os vídeos das festas (até 15/12), o link das aulas e as práticas.</p></details>
     <details><summary>Quanto tempo por semana eu preciso?</summary><p>A aula de segunda tem cerca de 1 hora e fica gravada. Durante a semana, você coloca em prática uma coisa só, pensada para caber na sua rotina, e participa do grupo quando puder.</p></details>
+    <details><summary>Posso entrar depois de 22/12?</summary><p>Sim, até 10/1, se ainda houver vagas, por R$ 497. O valor da turma fundadora e o código de quem fez o Protocolo Raiz valem até 22/12.</p></details>
     <details><summary>Posso pagar no Pix?</summary><p>Sim. No checkout você escolhe Pix ou cartão em até 12x.</p></details>
     <details><summary>E se eu entrar e sentir que não é para mim?</summary><p>A garantia vale até 18/1, uma semana depois da primeira aula. Assim você assiste à aula ao vivo, vive a primeira semana com o grupo e decide com calma. Se não for para você, é só pedir até essa data, e devolvemos o valor inteiro.</p></details>
     <details><summary>Onde acontecem as aulas?</summary><p>Online, ao vivo, pelo Zoom, toda segunda às 20h (horário de Brasília). Na semana de Carnaval, a aula é na quarta, 10/2.</p></details>
@@ -360,7 +361,7 @@
 <section class="fecho fade">
   <div class="inner">
     <h2>Este ano, <em>sem recomeço.</em></h2>
-    <p>8 semanas com a Evelyn para entender o seu ciclo e sair dele. A turma fundadora fecha em 22/12. Depois, R$ 497.</p>
+    <p id="fechoTexto">8 semanas com a Evelyn para entender o seu ciclo e sair dele. A turma fundadora fecha em 22/12. Depois, R$ 497.</p>
     <a class="btn" href="#investimento">Quero entrar na turma</a>
   </div>
 </section>
@@ -443,6 +444,39 @@
     const s = document.getElementById('avaliacoes');
     s.hidden = false; s.classList.add('in');
   });
+</script>
+<script>
+  // Depois da turma fundadora (a partir de 23/12, horário de Brasília) a página
+  // passa a mostrar R$ 497 e esconde o código; a partir de 11/1 as inscrições
+  // fecham. O preço no checkout muda na Cakto, não aqui. Para conferir antes,
+  // abra a página com ?hoje=2026-12-23 ou ?hoje=2027-01-11.
+  (function () {
+    const q = new URLSearchParams(location.search).get('hoje');
+    const agora = q ? new Date(q + 'T12:00:00-03:00') : new Date();
+    const fundadoraAte = new Date('2026-12-23T00:00:00-03:00');
+    const inscricoesAte = new Date('2027-01-11T00:00:00-03:00');
+    if (agora < fundadoraAte) return;
+    const $ = s => document.querySelector(s);
+    const set = (s, html) => { const el = $(s); if (el) el.innerHTML = html; };
+    const esconde = s => { const el = $(s); if (el) el.hidden = true; };
+    esconde('#codigo'); esconde('.preco__de');
+    if (agora >= inscricoesAte) {
+      set('.sub-cta', 'As inscrições desta turma estão fechadas.');
+      set('.preco__prazo', 'Inscrições fechadas');
+      set('.parcela', 'Turma em andamento');
+      set('.preco__por', 'As próximas turmas abrem ao longo do ano.');
+      esconde('#ctaCheckout'); esconde('.preco__garantia'); esconde('#barra');
+      set('#fechoTexto', 'A turma fundadora já começou. As próximas turmas abrem ao longo do ano.');
+      document.querySelectorAll('.hero .btn, .fecho .btn').forEach(b => b.hidden = true);
+      return;
+    }
+    set('.sub-cta', 'Inscrições até 10/1, se ainda houver vagas: R$ 497.');
+    set('.preco__prazo', 'Inscrições até 10/1, se ainda houver vagas');
+    set('.parcela', '<small>R$</small> 497');
+    set('.preco__por', 'à vista ou em até 12x no checkout');
+    set('.barra small', 'R$ 497 · até 10/1');
+    set('#fechoTexto', '8 semanas com a Evelyn para entender o seu ciclo e sair dele. Inscrições até 10/1, se ainda houver vagas.');
+  })();
 </script>
 </body>
 </html>
