@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="theme-color" content="#2B3526" />
   <title>A Ruptura · 8 semanas com a Evelyn Liu · Table Clinic</title>
   <meta name="description" content="A Ruptura: 8 semanas ao vivo com a Evelyn Liu para sair do ciclo que te devolve sempre ao mesmo ponto com a comida. Turma fundadora, aulas a partir de 11/1." />
@@ -26,15 +27,16 @@
   <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=989971718548782&ev=PageView&noscript=1"/></noscript>
 
+  <link rel="preload" as="image" href="/img/evelyn-tedx-400.webp" imagesrcset="/img/evelyn-tedx-400.webp 400w, /img/evelyn-tedx.webp 680w" imagesizes="(max-width:405px) 74vw, 300px" type="image/webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --night:#2B3526; --moss:#3D4A35; --moss-mid:#4E5E42; --moss-pale:#E8EDE4;
       --cream:#F8F4EE; --warm:#EDE5D8; --sand:#D8CCBA; --terra:#B97040; --terra-dk:#8A4F28;
-      --terra-pale:#F5E6DA; --brown:#2C2018; --muted:#7A6E64; --white:#FFFFFF; --line:#DDD4C4;
+      --terra-pale:#F5E6DA; --brown:#2C2018; --muted:#6B5F55; --terra-btn:#A65F33; --terra-txt:#8F5029; --white:#FFFFFF; --line:#DDD4C4;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
@@ -45,7 +47,7 @@
     /* Cormorant usa algarismos antigos por padrão: "11/1" vira "II/I". */
     .facts b,.preco__por,.preco__de,.sem__n,.sem__data,.parcela{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
     .inner{max-width:640px;margin:0 auto;padding:72px 24px}
-    .label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:12px}
+    .label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra-txt);font-weight:600;margin-bottom:12px}
     .center{text-align:center}
     h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,6vw,2.7rem);font-weight:400;line-height:1.12;margin-bottom:28px}
     h2 em,h1 em{font-style:italic;color:var(--terra)}
@@ -71,10 +73,10 @@
     .hero__foto{width:min(300px,74vw);aspect-ratio:509/706;margin:44px auto 0;border-radius:12px 12px 0 0;overflow:hidden;position:relative;z-index:1;border:1px solid rgba(216,204,186,.28);border-bottom:0}
     .hero__foto img{width:100%;height:100%;object-fit:cover}
 
-    .btn{display:inline-block;background:var(--terra);color:var(--white);text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:17px 34px;border-radius:3px;transition:background .2s,transform .18s;border:0;cursor:pointer}
+    .btn{display:inline-block;background:var(--terra-btn);color:var(--white);text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:17px 34px;border-radius:3px;transition:background .2s,transform .18s;border:0;cursor:pointer}
     .btn:hover{background:var(--terra-dk);transform:translateY(-2px)}
     .btn--block{display:block;text-align:center;max-width:380px;margin:0 auto}
-    .sub-cta{display:block;margin-top:14px;font-size:.74rem;color:rgba(248,244,238,.55)}
+    .sub-cta{display:block;margin-top:14px;font-size:.74rem;color:rgba(248,244,238,.72)}
 
     .bg-white{background:var(--white)} .bg-warm{background:var(--warm)} .bg-cream{background:var(--cream)}
     .destaque{font-family:'Cormorant Garamond',serif;font-size:1.5rem;line-height:1.38;color:var(--brown);border-left:2px solid var(--terra);padding-left:18px;margin:30px 0}
@@ -89,7 +91,7 @@
 
     .rows{display:grid;gap:14px}
     .row{display:grid;grid-template-columns:110px 1fr;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:18px}
-    .row b{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:600;padding-top:3px}
+    .row b{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra-txt);font-weight:600;padding-top:3px}
     .row p{margin:0;font-size:.95rem;line-height:1.7}
     .row p strong{display:block;margin-bottom:2px}
 
@@ -120,7 +122,7 @@
     .preco__por{font-size:.95rem;color:var(--muted);margin-bottom:22px}
     .inclui{list-style:none;text-align:left;margin:0 0 26px;display:grid;gap:9px;border-top:1px solid var(--line);padding-top:20px}
     .inclui li{padding-left:22px;position:relative;font-size:.93rem;line-height:1.55;color:var(--muted)}
-    .inclui li::before{content:'✓';position:absolute;left:0;color:var(--moss-mid);font-weight:600}
+    .inclui li::before{content:'✓';content:'✓' / '';position:absolute;left:0;color:var(--moss-mid);font-weight:600}
     .codigo{margin:20px auto 0;max-width:460px;background:var(--terra-pale);border:1px dashed var(--terra);border-radius:6px;padding:16px 18px;font-size:.92rem;line-height:1.6;color:var(--brown);text-align:center}
     .prazo{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
     .garantia{max-width:460px;margin:26px auto 0;font-size:.9rem;line-height:1.7;color:var(--muted);text-align:center}
@@ -135,13 +137,24 @@
 
     .fecho{background:linear-gradient(180deg,var(--moss) 0%,var(--night) 100%);color:var(--cream);text-align:center}
     .fecho h2{color:var(--cream)} .fecho p{color:rgba(248,244,238,.75)}
-    footer{background:var(--night);color:rgba(248,244,238,.5);font-size:.78rem;line-height:1.7;text-align:center;padding:28px 24px 40px}
-    footer a{color:rgba(248,244,238,.7)}
+    footer{background:var(--night);color:rgba(248,244,238,.66);font-size:.78rem;line-height:1.7;text-align:center;padding:28px 24px 40px}
+    footer a{color:rgba(248,244,238,.8);display:inline-block;padding:10px 4px}
 
-    .fade{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
-    .fade.in{opacity:1;transform:none}
-    @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+    .js .fade{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+    .js .fade.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .fade{opacity:1;transform:none;transition:none}}
     @media (min-width:720px){.pq{grid-template-columns:1fr 1fr}}
+
+    /* Barra de CTA fixa no celular: aparece depois do botão do topo e some na
+       seção de preço e no fecho (onde já há botão). Leva à seção de preço. */
+    .barra{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(43,53,38,.97);border-top:1px solid rgba(216,204,186,.22);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s ease;visibility:hidden}
+    .barra.on{transform:none;visibility:visible}
+    .barra small{font-size:.72rem;line-height:1.3;color:var(--sand);letter-spacing:.04em}
+    .barra .btn{padding:13px 18px;font-size:.74rem;letter-spacing:.1em;white-space:nowrap;flex-shrink:0}
+    .barra .btn:hover{transform:none}
+    @media (max-width:719px){body.tem-barra footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+    @media (min-width:720px){.barra{display:none}}
+    @media (prefers-reduced-motion:reduce){.barra{transition:none}}
   </style>
 </head>
 <body>
@@ -159,7 +172,7 @@
   </div>
   <a class="btn" href="#investimento">Quero entrar na turma</a>
   <span class="sub-cta">Turma fundadora até 22/12</span>
-  <div class="hero__foto"><img src="/img/evelyn-tedx.jpg?v=3" alt="Evelyn Liu palestrando no palco do TEDx" width="509" height="706" fetchpriority="high"></div>
+  <div class="hero__foto"><picture><source type="image/webp" srcset="/img/evelyn-tedx-400.webp 400w, /img/evelyn-tedx.webp 680w" sizes="(max-width:405px) 74vw, 300px"><img src="/img/evelyn-tedx.jpg?v=3" alt="Evelyn Liu palestrando no palco do TEDx" width="509" height="706" fetchpriority="high" decoding="async"></picture></div>
 </section>
 
 <section class="bg-white fade">
@@ -278,7 +291,7 @@
         <li>Bônus: orientações da Evelyn para as festas, com acesso imediato ao grupo</li>
         <li>O que você pagar vira crédito no acompanhamento individual, se você fechar em até 30 dias depois da turma</li>
       </ul>
-      <a class="btn btn--block" id="ctaCheckout" href="#investimento" target="_blank" rel="noopener">Quero entrar na turma</a>
+      <a class="btn btn--block" id="ctaCheckout" href="#investimento">Quero entrar na turma</a>
     </div>
     <p class="codigo">Fez o Protocolo Raiz? Use o código que chegou para você por WhatsApp ou e-mail e a turma sai por <strong>R$ 297</strong>.</p>
     <div class="prazo"><span>Turma fundadora até 22/12</span><span>Depois, R$ 497</span></div>
@@ -307,6 +320,11 @@
   </div>
 </section>
 
+<div class="barra" id="barra" aria-hidden="true">
+  <small>Turma fundadora até 22/12</small>
+  <a class="btn" href="#investimento" tabindex="-1">Quero entrar na turma</a>
+</div>
+
 <footer>
   Table Clinic · Nutrição comportamental · A Ruptura é um programa educativo em grupo e não substitui acompanhamento médico, psicológico ou psiquiátrico.<br>
   <a href="/legal">Privacidade e termos</a>
@@ -318,7 +336,7 @@
   const CHECKOUT_RUPTURA = 'https://pay.cakto.com.br/o3jndae_1443130';
   (function () {
     const a = document.getElementById('ctaCheckout');
-    if (!CHECKOUT_RUPTURA) { a.removeAttribute('target'); return; }
+    if (!CHECKOUT_RUPTURA) return;
     const url = new URL(CHECKOUT_RUPTURA);
     const qs = new URLSearchParams(location.search);
     // Repassa UTMs e o cupom (?cupom=) que vier no link da mensagem.
@@ -329,6 +347,31 @@
 
   const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+  // Barra fixa: visível quando o botão do topo já saiu da tela e nem o preço
+  // nem o fecho estão à vista.
+  (function () {
+    const barra = document.getElementById('barra');
+    const heroBtn = document.querySelector('.hero .btn');
+    const preco = document.getElementById('investimento');
+    const fecho = document.querySelector('.fecho');
+    if (!barra || !heroBtn || !preco || !fecho) return;
+    const link = barra.querySelector('a');
+    const naTela = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+    let atual = null;
+    const ver = () => {
+      const on = heroBtn.getBoundingClientRect().bottom < 0 && !naTela(preco) && !naTela(fecho);
+      if (on === atual) return;
+      atual = on;
+      barra.classList.toggle('on', on);
+      barra.setAttribute('aria-hidden', on ? 'false' : 'true');
+      link.tabIndex = on ? 0 : -1;
+    };
+    addEventListener('scroll', ver, { passive: true });
+    addEventListener('resize', ver, { passive: true });
+    ver();
+    document.body.classList.add('tem-barra');
+  })();
 </script>
 </body>
 </html>
