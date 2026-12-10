@@ -68,3 +68,14 @@ test('webhook Cakto: a trava da Ruptura vem antes da compra do PR, do reembolso 
   assert.ok(trava < s.indexOf('if (/refund|chargeback|reembols|estorn/i.test(String(event)))'));
   assert.ok(trava < s.indexOf("if (event === 'pix_gerado' && d.status === 'waiting_payment')"));
 });
+
+test('webhook Cakto: a compra e o reembolso da Ruptura vão ao Hub como "A Ruptura" (fora do PR)', () => {
+  const s = fs.readFileSync(path.join(__dirname, '..', 'src', 'server.js'), 'utf8');
+  const trava = s.indexOf('if (ehRuptura(d))');
+  const bloco = s.slice(trava, s.indexOf('// 2) Compra aprovada', trava));
+  assert.match(bloco, /hubSync\.notificarCompra\(getRedis, 'cakto'/);
+  assert.match(bloco, /product_name: 'A Ruptura'/);
+  assert.match(bloco, /'chargeback'/);
+  assert.match(bloco, /'refunded'/);
+  assert.match(bloco, /src_lead_id: extractCaktoJoinKey\(d\)/);
+});

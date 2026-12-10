@@ -4060,9 +4060,28 @@ app.post('/api/webhooks/cakto', async (req, res) => {
     const srcCand = Object.fromEntries(CAKTO_SRC_CANDIDATES.map(k => [k, d[k] ?? null]));
     console.log(`[Cakto] evento=${event} id=${id} amount=${d.amount} fees=${d.fees} offer=${d.offer?.id} joinKeyCandidatos=${JSON.stringify(srcCand)} refId=${d.refId ?? null}`);
 
-    // A Ruptura: fora do fluxo do PR (sem Purchase no pixel principal, sem Hub,
-    // sem recuperação de Pix do Protocolo). Ver src/ruptura.js.
+    // A Ruptura: fora do fluxo do PR (sem Purchase no pixel principal, sem
+    // recuperação de Pix do Protocolo). Ver src/ruptura.js.
+    // O Hub recebe a compra e o reembolso com product_name 'A Ruptura': lá ela
+    // não conta como PR (is_pr = false) e serve para tirar quem comprou das
+    // reativações da Ruptura.
     if (ehRuptura(d)) {
+      const statusHub = event === 'purchase_approved' ? 'purchase_approved'
+        : /chargeback/i.test(String(event)) ? 'chargeback'
+        : /refund|reembols|estorn/i.test(String(event)) ? 'refunded' : null;
+      if (statusHub) {
+        hubSync.notificarCompra(getRedis, 'cakto', {
+          transaction_id: id,
+          status: statusHub,
+          phone: normalizePhone(d.customer?.phone || ''),
+          email: d.customer?.email || null,
+          src_lead_id: extractCaktoJoinKey(d),
+          offer_id: d.offer?.id || null, offer_name: d.offer?.name || null,
+          product_name: 'A Ruptura',
+          value: typeof d.amount === 'number' ? d.amount : Number(d.amount) || null,
+          created_at: d.paidAt || d.createdAt || null,
+        }, { name: d.customer?.name || null });
+      }
       if (event === 'purchase_approved') {
         const phone = normalizePhone(d.customer?.phone || '');
         await redisSet(`cakto:ruptura:${id}`, JSON.stringify({
