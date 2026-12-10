@@ -30,7 +30,7 @@ test('ruptura.html: botão leva ao checkout da Cakto da Ruptura', () => {
 });
 
 test('ruptura.html: preço da turma fundadora e aviso de saúde', () => {
-  for (const s of ['41,01', 'R$ 397', 'R$ 297', '22/12', '11 de janeiro', 'não substitui acompanhamento médico']) assert.ok(venda.includes(s), s);
+  for (const s of ['41,09', '30,76', 'sem enfiar o pé na jaca', 'Quem conduz', 'R$ 397', 'R$ 297', '22/12', '11 de janeiro', 'não substitui acompanhamento médico']) assert.ok(venda.includes(s), s);
 });
 
 test('obrigado-ruptura.html: link do grupo e da primeira aula', () => {

@@ -125,6 +125,11 @@
     .inclui li::before{content:'✓';content:'✓' / '';position:absolute;left:0;color:var(--moss-mid);font-weight:600}
     .codigo{margin:20px auto 0;max-width:460px;background:var(--terra-pale);border:1px dashed var(--terra);border-radius:6px;padding:16px 18px;font-size:.92rem;line-height:1.6;color:var(--brown);text-align:center}
     .prazo{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .preco__prazo{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra-dk);font-weight:600;margin-bottom:14px}
+    .preco__garantia{font-size:.86rem;line-height:1.6;color:var(--muted);margin-top:14px}
+    .autor{display:grid;gap:22px;align-items:center}
+    .autor img{width:140px;height:auto;border-radius:4px;box-shadow:0 10px 28px rgba(60,40,25,.18)}
+    @media(min-width:720px){.autor{grid-template-columns:160px 1fr}}
     .garantia{max-width:460px;margin:26px auto 0;font-size:.9rem;line-height:1.7;color:var(--muted);text-align:center}
 
     details{border-bottom:1px solid var(--line);padding:18px 0}
@@ -179,11 +184,22 @@
   <div class="inner">
     <p class="label">Por que sempre volta</p>
     <h2>Você já sabe o que comer. O que falta é entender o que acontece <em>antes</em>.</h2>
-    <p>Muitas mulheres me dizem a mesma coisa: em janeiro, tudo recomeça. A lista nova, a regra nova, a promessa de que agora vai. E em algumas semanas, sem perceber, ela está de novo no mesmo ponto.</p>
+    <p>Todo janeiro, a cena se repete: tudo recomeça. A lista nova, a regra nova, a promessa de que agora vai. E em algumas semanas, sem perceber, ela está de novo no mesmo ponto.</p>
     <p>Não é falta de informação. Ela sabe mais sobre comida do que muita gente. O que a devolve ao mesmo lugar é o dia que chegou antes do prato: o cansaço de cuidar de todo mundo, o vazio de uma casa quieta, a cobrança de nunca ser suficiente, a raiva que não pôde ser dita.</p>
     <p class="destaque">A comida não é o problema. Ela é a resposta possível para uma dor que ainda não tem nome.</p>
     <p>Por isso eu não abri mais uma dieta. Abri <strong>A Ruptura</strong>: 8 semanas para você entender o seu ciclo, praticar outra resposta e sair dele com um jeito seu de seguir. Pela primeira vez, ao vivo, com um grupo de mulheres no mesmo caminho.</p>
     <p class="assina">Evelyn</p>
+  </div>
+</section>
+
+<section class="bg-cream fade">
+  <div class="inner autor">
+    <img src="/img/livro-gne.jpg" alt="Livro Gordura Não Existe, de Evelyn Liu" width="140" height="133" loading="lazy" decoding="async">
+    <div>
+      <p class="label">Quem conduz</p>
+      <h2>Evelyn Liu</h2>
+      <p>Nutricionista comportamental, autora do livro <em>Gordura Não Existe</em> e fundadora da Table Clinic, onde a equipe já acompanhou mais de 500 mulheres. Na Ruptura, ela dá as aulas ao vivo, e as nutricionistas da Table acompanham você no grupo.</p>
+    </div>
   </div>
 </section>
 
@@ -223,7 +239,7 @@
   <div class="inner">
     <p class="label">Para quem entra agora</p>
     <h2>Você não espera janeiro <em>para começar</em></h2>
-    <p>Quem entra na turma fundadora recebe na hora o acesso ao grupo e as orientações da Evelyn para atravessar as festas <strong>sem restrição e sem desandar</strong>:</p>
+    <p>Quem entra na turma fundadora recebe na hora o acesso ao grupo e 3 vídeos curtos da Evelyn para atravessar as festas <strong>sem restrições e sem enfiar o pé na jaca</strong>. Nada de cortar, compensar ou fugir da mesa: é aproveitar a festa e voltar ao seu ritmo no dia seguinte.</p>
     <ol>
       <li><strong>Antes da festa.</strong> Por que pular refeição para guardar espaço é o que vira exagero à noite.</li>
       <li><strong>Na mesa.</strong> Escolher o que você quer de verdade, comer com atenção e saber que repetir não é fracasso.</li>
@@ -279,8 +295,9 @@
     <div class="preco">
       <div class="preco__nome">A Ruptura</div>
       <p class="preco__dur">8 semanas com a Evelyn Liu</p>
+      <p class="preco__prazo">Turma fundadora até 22/12. Depois, R$ 497.</p>
       <p class="preco__de">12x de</p>
-      <div class="parcela"><small>R$</small> 41,01</div>
+      <div class="parcela"><small>R$</small> 41,09</div>
       <p class="preco__por">ou R$ 397 à vista</p>
       <ul class="inclui">
         <li>8 aulas ao vivo com a Evelyn, com gravação</li>
@@ -288,14 +305,13 @@
         <li>Plantão semanal com as nutricionistas da Table</li>
         <li>Áudio de domingo da Evelyn</li>
         <li>Conversa individual com a nutri no fim, para alinhar os próximos passos</li>
-        <li>Bônus: orientações da Evelyn para as festas, com acesso imediato ao grupo</li>
+        <li>Bônus: 3 vídeos da Evelyn para as festas, sem restrições e sem enfiar o pé na jaca, com acesso imediato ao grupo</li>
         <li>O que você pagar vira crédito no acompanhamento individual, se você fechar em até 30 dias depois da turma</li>
       </ul>
       <a class="btn btn--block" id="ctaCheckout" href="#investimento">Quero entrar na turma</a>
+      <p class="preco__garantia"><strong>7 dias de garantia:</strong> se não for para você, devolvemos o valor inteiro.</p>
     </div>
-    <p class="codigo">Fez o Protocolo Raiz? Use o código que chegou para você por WhatsApp ou e-mail e a turma sai por <strong>R$ 297</strong>.</p>
-    <div class="prazo"><span>Turma fundadora até 22/12</span><span>Depois, R$ 497</span></div>
-    <p class="garantia"><strong>7 dias de garantia.</strong> Se nos primeiros 7 dias depois da compra você sentir que não é para você, devolvemos o valor inteiro.</p>
+    <p class="codigo" id="codigo">Fez o Protocolo Raiz? Use o código que chegou para você por WhatsApp ou e-mail e a turma sai por <strong>R$ 297</strong>.</p>
   </div>
 </section>
 
@@ -307,6 +323,9 @@
     <details><summary>Tem cardápio ou dieta?</summary><p>Não. A Ruptura trabalha o que acontece antes da comida, com práticas para a vida real. Se você quiser um plano alimentar feito para a sua rotina, a nutri conversa com você sobre o acompanhamento individual no fim da turma.</p></details>
     <details><summary>Preciso ter feito o Protocolo Raiz?</summary><p>Não. Quem fez o Protocolo Raiz tem um código de desconto, mas a turma é aberta para todas.</p></details>
     <details><summary>Como eu acesso depois de comprar?</summary><p>Na hora da compra, você recebe na tela e por e-mail o link do grupo da turma. É por lá que chegam o bônus das festas, o link das aulas e as práticas.</p></details>
+    <details><summary>Quanto tempo por semana eu preciso?</summary><p>A aula de segunda tem cerca de 1 hora e fica gravada. Durante a semana, você coloca em prática uma coisa só, pensada para caber na sua rotina, e participa do grupo quando puder.</p></details>
+    <details><summary>Posso pagar no Pix?</summary><p>Sim. No checkout você escolhe Pix ou cartão em até 12x.</p></details>
+    <details><summary>E se eu entrar e sentir que não é para mim?</summary><p>Você tem 7 dias de garantia. Se não for para você, devolvemos o valor inteiro.</p></details>
     <details><summary>Onde acontecem as aulas?</summary><p>Online, ao vivo, pelo Zoom, toda segunda às 20h (horário de Brasília). Na semana de Carnaval, a aula é na quarta, 10/2.</p></details>
     <details><summary>A Ruptura substitui um acompanhamento de saúde?</summary><p>Não. A Ruptura é um programa educativo de nutrição comportamental e não substitui acompanhamento médico, psicológico ou psiquiátrico. Se você já está em tratamento por uma questão com a comida, converse antes com o profissional que te acompanha.</p></details>
   </div>
@@ -315,13 +334,13 @@
 <section class="fecho fade">
   <div class="inner">
     <h2>Este ano, <em>sem recomeço.</em></h2>
-    <p>8 semanas com a Evelyn para entender o seu ciclo e sair dele. A turma fundadora fecha em 22/12.</p>
+    <p>8 semanas com a Evelyn para entender o seu ciclo e sair dele. A turma fundadora fecha em 22/12. Depois, R$ 497.</p>
     <a class="btn" href="#investimento">Quero entrar na turma</a>
   </div>
 </section>
 
 <div class="barra" id="barra" aria-hidden="true">
-  <small>Turma fundadora até 22/12</small>
+  <small>12x de R$ 41,09 · até 22/12</small>
   <a class="btn" href="#investimento" tabindex="-1">Quero entrar na turma</a>
 </div>
 
@@ -342,6 +361,9 @@
     // Repassa UTMs e o cupom (?cupom=) que vier no link da mensagem.
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(k => { if (qs.get(k)) url.searchParams.set(k, qs.get(k)); });
     if (qs.get('cupom')) url.searchParams.set('coupon', qs.get('cupom'));
+    if ((qs.get('cupom') || '').toUpperCase() === 'JACOMECEI') {
+      document.getElementById('codigo').innerHTML = 'O seu desconto de quem fez o Protocolo Raiz já está aplicado no checkout: a turma sai por <strong>R$ 297</strong> ou 12x de R$ 30,76.';
+    }
     a.href = url.toString();
   })();
 
