@@ -36,6 +36,7 @@ test('ruptura.html: preço da turma fundadora e aviso de saúde', () => {
 test('obrigado-ruptura.html: link do grupo e da primeira aula', () => {
   assert.ok(obrigado.includes('https://chat.whatsapp.com/KMGYFNmEt794jMvVoUrJgM'));
   assert.ok(obrigado.includes('20270111T230000Z'));
+  assert.ok(obrigado.includes('drive.google.com/file/d/1Bp25FA1z1zdgNmaHlwdeQ6QtsCRvLAM_'), 'link do livro');
 });
 
 test('rotas /ruptura, /obrigado-ruptura e /acesso-ruptura com noindex', () => {
