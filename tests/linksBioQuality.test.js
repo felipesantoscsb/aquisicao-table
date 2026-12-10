@@ -41,3 +41,14 @@ test('/links exibe prova social compacta, manual e vinculada à fonte central', 
   assert.match(html, /aria-live="polite"/);
   assert.doesNotMatch(html, /setInterval|setTimeout/);
 });
+
+// Lançamento do livro Para se amar (11/12/2026): o Reels chama para a bio,
+// então o livro vem antes de tudo e leva as UTMs da campanha orgânica.
+test('/links destaca o livro Para se amar antes do CTA da conversa', () => {
+  const livro = html.indexOf('class="book-card"');
+  assert.ok(livro > 0 && livro < html.indexOf('class="link-primary"'));
+  assert.match(html, /href="https:\/\/www\.evelynliu\.com\.br\/para-se-amar\?utm_source=organico&amp;utm_medium=bio&amp;utm_campaign=para-se-amar-lancamento-202612"/);
+  assert.match(html, /id="book-ribbon">Lançamento</);
+  assert.match(html, /R\$ 29,90 até 24\/12/);
+  assert.match(html, /R\$ 39,90 · PDF e EPUB/);
+});

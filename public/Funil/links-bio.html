@@ -12,7 +12,7 @@
 <meta property="og:title" content="Links oficiais · Evelyn Liu · Table Clinic"/>
 <meta property="og:description" content="Acompanhamento, Quiz Raiz, Protocolo Raiz, YouTube, o livro Gordura Não Existe e palestras."/>
 <meta property="og:image" content="https://www.evelynliu.com.br/images/evelyn-liu.png"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
 
 <!-- META PIXEL -->
 
@@ -224,6 +224,48 @@ body::after{
   margin-bottom:10px;
 }
 
+
+/* LIVRO PARA SE AMAR: destaque do lançamento (11/12 a 24/12/2026).
+   Card creme para não competir em cor com o botão terracota da conversa. */
+.book-card{
+  display:block;width:100%;margin-bottom:22px;
+  background:#F8F4EE;border-radius:10px;overflow:hidden;
+  text-decoration:none;color:#3D4A35;
+  box-shadow:0 14px 34px rgba(0,0,0,.18);
+  opacity:0;animation:fadeUp .6s ease .3s forwards;
+  transition:transform .2s,box-shadow .2s;
+}
+.book-card .book-ribbon{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:8px 14px;background:#B97040;color:#fff;
+  font-family:'Avenir Next','Jost',sans-serif;font-size:10.5px;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;text-align:center;
+}
+.book-card .book-ribbon::before,.book-card .book-ribbon::after{
+  content:'';width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.75);
+}
+.book-card .book-body{display:flex;align-items:center;gap:16px;padding:16px 18px 18px 16px}
+.book-card:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,0,0,.24)}
+.book-card img{width:74px;height:auto;flex-shrink:0;border-radius:2px;filter:drop-shadow(0 8px 10px rgba(44,32,24,.22))}
+.book-card .book-text{display:flex;flex-direction:column;min-width:0}
+.book-card .book-title{
+  font-family:'Didot','Bodoni 72','Bodoni Moda',Georgia,serif;
+  font-size:27px;font-weight:400;line-height:1.05;color:#3D4A35;
+}
+.book-card .book-sub{
+  margin-top:4px;
+  font-family:'Avenir Next','Jost',sans-serif;font-size:13px;line-height:1.4;color:#2C2018;
+}
+.book-card .book-meta{
+  margin-top:8px;
+  font-family:'Avenir Next','Jost',sans-serif;font-size:11.5px;font-weight:500;color:#8A4F28;
+}
+.book-card .book-go{
+  margin-top:2px;
+  font-family:'Avenir Next','Jost',sans-serif;font-size:12px;font-weight:500;color:#3D4A35;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(61,74,53,.35);
+}
+
 /* GRUPOS — cada bloco responde a uma intenção diferente de quem chega */
 .group{
   width:100%;
@@ -357,7 +399,7 @@ body::after{
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .header,.tese,.urgency-ribbon,.link-primary,.group,.footer{opacity:1}
+  .header,.tese,.book-card,.urgency-ribbon,.link-primary,.group,.footer{opacity:1}
 }
 </style>
 <script>
@@ -385,6 +427,24 @@ fbq('track', 'PageView');
   </header>
 
   <p class="tese">"Que o nosso corpo não seja<br><em>fonte de sofrimento.</em>"</p>
+
+  <!-- Lançamento do livro Para se amar (11/12/2026). R$ 29,90 até 24/12 e
+       R$ 39,90 depois; o script no fim da página troca o preço sozinho.
+       As UTMs fixas identificam a bio; se /links chegar com utm_* (ex.: link
+       de um story), elas passam adiante no lugar das fixas. -->
+  <a href="https://www.evelynliu.com.br/para-se-amar?utm_source=organico&amp;utm_medium=bio&amp;utm_campaign=para-se-amar-lancamento-202612"
+     class="book-card" id="book-card">
+    <span class="book-ribbon" id="book-ribbon">Lançamento</span>
+    <span class="book-body">
+    <img src="/images/para-se-amar-mockup.jpg" width="74" height="97" alt="Capa do livro Para se amar, de Evelyn Liu"/>
+    <span class="book-text">
+      <span class="book-title">Para se amar</span>
+      <span class="book-sub">102 reflexões. Uma dose por dia.</span>
+      <span class="book-meta" id="book-meta">R$ 29,90 até 24/12 · PDF e EPUB</span>
+      <span class="book-go">Conhecer o livro ›</span>
+    </span>
+    </span>
+  </a>
 
   <!-- Desde 06/12/2026 o botão abre /comece: três perguntas que montam a
        mensagem do WhatsApp (o que já tentou, o que mais pesa, melhor horário).
@@ -501,6 +561,28 @@ fbq('track', 'PageView');
   </div>
 
 </main>
+
+<script>
+// Livro Para se amar: preço depois de 24/12 e UTMs de quem chegou em /links.
+(() => {
+  const card = document.getElementById('book-card');
+  if (!card) return;
+  const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+  const tarja = document.getElementById('book-ribbon');
+  if (hoje < '2026-12-11') tarja.textContent = 'Lançamento dia 11/12';
+  if (hoje > '2026-12-24') {
+    tarja.textContent = 'Livro novo';
+    document.getElementById('book-meta').textContent = 'R$ 39,90 · PDF e EPUB';
+  }
+  const chegou = new URLSearchParams(location.search);
+  const destino = new URL(card.href);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => {
+    const v = (chegou.get(k) || '').trim();
+    if (v) destino.searchParams.set(k, v.slice(0, 250));
+  });
+  card.href = destino.toString();
+})();
+</script>
 
 <script src="https://tableclinic.com.br/js/google-reviews.v1.js"></script>
 <script>
