@@ -171,6 +171,18 @@ app.get('/raiz-cakto', (req, res) => res.sendFile(path.join(pub,   'quiz-cakto.h
 // Variante da VSL: cópia do /raiz-cakto (mesmo checkout Cakto) com VSL interpolada
 // por perfil (Desconectada/Sobrevivência/Emocional/Restritiva) — ver injectVSL em quiz-vi.html.
 app.get('/raiz-vi',    (req, res) => res.sendFile(path.join(pub,   'quiz-vi.html')));
+// Teste de entrada do /raiz (dez/26): mesma oferta, checkout, pixel e slug
+// 'raiz-cakto' do /raiz; muda só a tela de entrada e a ordem das perguntas 1 e 2.
+// /raiz-a = "Quatro fomes" (casa com os anúncios da geladeira); /raiz-c = a
+// primeira tela já é a pergunta 1. Leitura por UTM. noindex: cópias do /raiz.
+app.get('/raiz-a', (req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(pub, 'quiz-raiz-a.html'));
+});
+app.get('/raiz-c', (req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(pub, 'quiz-raiz-c.html'));
+});
 // Google Ads (Search/YouTube): cópia do quiz-cakto (checkout CAKTO, mais barato).
 // Slug isolado p/ separar o tráfego Google do Meta. Tracking/isolamento de
 // métricas (evt_qc_cakto ainda conta como raiz-cakto) fica p/ a fase de tracking.
