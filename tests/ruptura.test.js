@@ -25,6 +25,10 @@ test('ruptura.html: pixel principal só com PageView e ViewContent', () => {
   assert.ok(!/fbq\([^)]*'(Purchase|InitiateCheckout)'/.test(venda));
 });
 
+test('ruptura.html: botão leva ao checkout da Cakto da Ruptura', () => {
+  assert.ok(venda.includes("const CHECKOUT_RUPTURA = 'https://pay.cakto.com.br/o3jndae_1443130'"));
+});
+
 test('ruptura.html: preço da turma fundadora e aviso de saúde', () => {
   for (const s of ['41,01', 'R$ 397', 'R$ 297', '22/12', '11 de janeiro', 'não substitui acompanhamento médico']) assert.ok(venda.includes(s), s);
 });
@@ -49,6 +53,7 @@ test('webhook Cakto: reconhece A Ruptura sem confundir com A Primeira Ruptura ne
   assert.equal(ehRuptura({ checkoutUrl: 'https://pay.cakto.com.br/3azm4o3', product: { name: 'Ruptura' } }), false);
   assert.equal(ehRuptura({ product: { name: 'Protocolo Raiz' } }), false);
   assert.equal(ehRuptura({}), false);
+  assert.equal(ehRuptura({ checkoutUrl: 'https://pay.cakto.com.br/o3jndae_1443130?sck=x', product: { name: 'Produto' } }), true);
   process.env.CAKTO_RUPTURA_SLUG = 'abc123x';
   assert.equal(ehRuptura({ checkoutUrl: 'https://pay.cakto.com.br/abc123x_1', product: { name: 'Produto' } }), true);
   delete process.env.CAKTO_RUPTURA_SLUG;

@@ -6,10 +6,12 @@
 // A Primeira Ruptura (slug 3azm4o3) é outro produto e segue o fluxo normal.
 
 const SLUG_PRIMEIRA_RUPTURA = '3azm4o3';
+const SLUG_RUPTURA = 'o3jndae'; // checkout pay.cakto.com.br/o3jndae_1443130
 
 function ehRuptura(d = {}) {
   const url = String(d.checkoutUrl || '');
   if (url.includes(SLUG_PRIMEIRA_RUPTURA)) return false;
+  if (url.includes(SLUG_RUPTURA)) return true;
   const slug = process.env.CAKTO_RUPTURA_SLUG;
   if (slug && url.includes(slug)) return true;
   const nome = [d.product && d.product.name, d.offer && d.offer.name].filter(Boolean).join(' ');

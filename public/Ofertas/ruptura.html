@@ -313,9 +313,9 @@
 </footer>
 
 <script>
-  // Link do checkout da Cakto: preencher quando o produto A Ruptura existir.
-  // Enquanto estiver vazio, o botão leva para a seção de preço.
-  const CHECKOUT_RUPTURA = '';
+  // Checkout da Cakto do produto A Ruptura (R$ 397). Se ficar vazio, o botão
+  // só leva para a seção de preço.
+  const CHECKOUT_RUPTURA = 'https://pay.cakto.com.br/o3jndae_1443130';
   (function () {
     const a = document.getElementById('ctaCheckout');
     if (!CHECKOUT_RUPTURA) { a.removeAttribute('target'); return; }
